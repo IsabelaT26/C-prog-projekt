@@ -1,0 +1,4 @@
+/build/
+/config.local.mk
+.DS_Store
+Thumbs.db
