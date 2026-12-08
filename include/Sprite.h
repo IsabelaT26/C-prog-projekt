@@ -11,4 +11,10 @@ class Sprite{
 
     public:
     Sprite(float corX, float corY, float wid, float heig,SDL_Texture* imagePath);
+    virtual ~Sprite() = default;
+    virtual void update() = 0;
+    float getX();
+    float getY();
+    float getWidth();
+    float getHeight();
 };

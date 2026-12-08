@@ -16,8 +16,20 @@ class Sprite{
     image{imagePath}
     {}
 
-    virtual ~Sprite() = default;
-    virtual void update() = 0;
+    float Sprite::getX(){
+        return x;
+    }
+    float Sprite::getY(){
+        return y;
+    }
+    float Sprite::getWidth(){
+        return width;
+    }
+    float Sprite::getHeight(){
+        return height;
+    }
+
+    
 
 
 
