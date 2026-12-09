@@ -1,13 +1,5 @@
 #include "Sprite.h"
-class Sprite{
-    private:
-    float x;
-    float y;
-    float width;
-    float height;
-    SDL_Texture* image;
-
-    public:
+    
     Sprite::Sprite(float corX, float corY, float wid, float heig,SDL_Texture* imagePath )
     : x{corX},
     y{corY},
@@ -28,9 +20,3 @@ class Sprite{
     float Sprite::getHeight(){
         return height;
     }
-
-    
-
-
-
-};
