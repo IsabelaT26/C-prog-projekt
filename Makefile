@@ -25,7 +25,7 @@ SRC_FILES = $(wildcard $(SRC_DIR)/*.cpp)
 #-------------------
 # INKLUDERINGSFILER–var programmets header-filer finns
 # Mac ARM INCLUDE_PATHS!
-INCLUDE_PATHS = -Iinclude
+INCLUDE_PATHS = -Iinclude -I/opt/homebrew/opt/sdl3/include
 
 # Mac INTEL INCLUDE_PATHS!
 #INCLUDE_PATHS = -Iinclude -I/usr/local/include
