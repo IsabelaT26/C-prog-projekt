@@ -3,7 +3,7 @@ class Laser{
     float speed = 4.0f;
 
     public:
-    Laser(float corX, float corY);
+    Laser(const Player& player);
     void update();
 
 
