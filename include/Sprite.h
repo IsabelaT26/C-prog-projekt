@@ -17,6 +17,8 @@ class Sprite{
     float getY();
     float getWidth();
     float getHeight();
+    void setX(float newX);
+    void setY(float newY);
     bool overlaps(const Sprite& other)const;
     
     

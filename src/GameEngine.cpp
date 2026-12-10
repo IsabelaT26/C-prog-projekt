@@ -4,6 +4,9 @@
 #include <iostream>
 #include <cstddef>
 
+//När SDL registrerar högerpil anropa Player::onKeyRight()
+//När SDL registrerar vänsterpil anropa Player::onKeyLeft()
+
 GameEngine::GameEngine(){
      if (!SDL_Init(SDL_INIT_VIDEO)) {
         std::fprintf(stderr, "SDL_Init: %s\n", SDL_GetError());

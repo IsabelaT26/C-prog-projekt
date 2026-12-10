@@ -27,4 +27,10 @@
         return false;
         
     }
+    void Sprite::setX(float newX){
+        x = newX;
+    }
+    void Sprite::setY(float newY){
+        y = newY;
+    }
     
