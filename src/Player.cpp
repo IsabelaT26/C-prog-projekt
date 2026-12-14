@@ -1,4 +1,6 @@
 #include "Player.h"
+#include "GameEngine.h"
+#include "Laser.h"
 
 Player::Player(float corX, float corY){
     setX(corX);
@@ -10,7 +12,8 @@ void Player::onKeyLeft(){
 void Player::onKeyRight(){
     setX(getX() + speed);
 }
-void Player::shoot(){
-    Laser laser();
+void Player::shoot(GameEngine& engine){
+    
+    engine.addSprite(std::make_unique<Laser>(*this));
 
 }

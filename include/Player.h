@@ -1,5 +1,7 @@
 #include "Sprite.h"
 
+class GameEngine;
+
 class Player : public Sprite{
     private:
     float speed = 4.0f;
@@ -11,6 +13,6 @@ class Player : public Sprite{
     Player(float x, float y);
     void onKeyLeft();
     void onKeyRight();
-    void shoot();
+    void shoot(GameEngine& engine);
 
 };
