@@ -30,24 +30,11 @@ GameEngine::~GameEngine(){
 void GameEngine::run(){
     running = true;
         while (running){
-            SDL_Event event;
-            while (SDL_PollEvent(&event)){
-                switch (event.type){
-                    case SDL_EVENT_QUIT:
-                        running = false; 
-                        break;
-                } // switch
-            } // while event
+           processEvents();
         
-            SDL_SetRenderDrawColor(renderer, 45, 20, 75, 255);
-            SDL_RenderClear(renderer);
-
-            if (background && !SDL_RenderTexture(renderer, background, nullptr, nullptr)) {
-                std::cerr << "Could not draw background: " << SDL_GetError() << '\n';
-                break;
+            if(running){
+                render();
             }
-
-            SDL_RenderPresent(renderer);
         } // while running
 }
 
@@ -62,6 +49,29 @@ bool GameEngine::setBackgroundImage(const std::string& imagePath){
     SDL_DestroyTexture(background);
     background = image;
     return true;
+}
+
+void GameEngine::processEvents(){
+     SDL_Event event;
+            while (SDL_PollEvent(&event)){
+                switch (event.type){
+                    case SDL_EVENT_QUIT:
+                        running = false; 
+                        break;
+                } // switch
+            } // while event
+}
+
+void GameEngine::render(){
+    SDL_SetRenderDrawColor(renderer, 45, 20, 75, 255);
+    SDL_RenderClear(renderer);
+
+    if (background && !SDL_RenderTexture(renderer, background, nullptr, nullptr)) {
+            std::cerr << "Could not draw background: " << SDL_GetError() << '\n';
+    }
+
+    
+     SDL_RenderPresent(renderer);
 }
 
 GameEngine engine;

@@ -15,6 +15,8 @@ private:
     SDL_Renderer* renderer;
     SDL_Texture* background = nullptr;
     bool running;
+    void processEvents();
+    void render();
 
 };
 
