@@ -2,7 +2,12 @@
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
 #include <string>
+#include "Sprite.h"
+#include <memory>
+#include <vector>
 
+
+typedef std::unique_ptr<Sprite> spritePointer;
 class GameEngine{
 public:
     GameEngine(int width, int height);
@@ -12,17 +17,18 @@ public:
     void stop();
     int getWidth() const;
     int getHeight() const;
-protected:
+    void addSprite(spritePointer sprite);
 private:
     SDL_Window* window;
     SDL_Renderer* renderer;
     SDL_Texture* background = nullptr;
     int width;
     int height;
+    std::vector<spritePointer> pendingAddtions;
+    std::vector<spritePointer> pendingRemovals;
     bool running;
     void processEvents();
     void render();
-
 };
 
 extern GameEngine engine;

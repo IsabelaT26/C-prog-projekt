@@ -88,4 +88,8 @@ int GameEngine::getHeight() const{
     return height;
 }
 
+void GameEngine::addSprite(spritePointer sprite){
+    pendingAddtions.push_back(sprite);
+}
+
 GameEngine engine{constants::gScreenWidth, constants::gScreenHeight};
