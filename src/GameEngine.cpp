@@ -4,11 +4,13 @@
 #include <iostream>
 #include <cstddef>
 
-GameEngine::GameEngine(){
-     if (!SDL_Init(SDL_INIT_VIDEO)) {
+GameEngine::GameEngine(int width, int height){
+    this->width = width;
+    this-> height = height;
+    if (!SDL_Init(SDL_INIT_VIDEO)) {
         std::fprintf(stderr, "SDL_Init: %s\n", SDL_GetError());
     }
-    window = SDL_CreateWindow("GUIExempel", constants::gScreenWidth, constants::gScreenHeight,0);
+    window = SDL_CreateWindow("GUIExempel", width, height,0);
     if (!window){
         std::cerr << "Error 0: " << SDL_GetError() << std::endl;
         std::exit(EXIT_FAILURE);
@@ -56,7 +58,7 @@ void GameEngine::processEvents(){
             while (SDL_PollEvent(&event)){
                 switch (event.type){
                     case SDL_EVENT_QUIT:
-                        running = false; 
+                        stop();
                         break;
                 } // switch
             } // while event
@@ -74,4 +76,16 @@ void GameEngine::render(){
      SDL_RenderPresent(renderer);
 }
 
-GameEngine engine;
+void GameEngine::stop(){
+    running = false; 
+}
+
+int GameEngine::getWidth() const{
+    return width;
+}
+
+int GameEngine::getHeight() const{
+    return height;
+}
+
+GameEngine engine{constants::gScreenWidth, constants::gScreenHeight};
