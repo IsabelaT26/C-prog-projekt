@@ -4,11 +4,13 @@
 #include <iostream>
 #include <cstddef>
 
-GameEngine::GameEngine(){
-     if (!SDL_Init(SDL_INIT_VIDEO)) {
+GameEngine::GameEngine(int width, int height){
+    this->width = width;
+    this-> height = height;
+    if (!SDL_Init(SDL_INIT_VIDEO)) {
         std::fprintf(stderr, "SDL_Init: %s\n", SDL_GetError());
     }
-    window = SDL_CreateWindow("GUIExempel", constants::gScreenWidth, constants::gScreenHeight,0);
+    window = SDL_CreateWindow("GUIExempel", width, height,0);
     if (!window){
         std::cerr << "Error 0: " << SDL_GetError() << std::endl;
         std::exit(EXIT_FAILURE);
@@ -30,15 +32,64 @@ GameEngine::~GameEngine(){
 void GameEngine::run(){
     running = true;
         while (running){
-            SDL_Event event;
-            while (SDL_PollEvent(&event)){
-                switch (event.type){
-                    case SDL_EVENT_QUIT:
-                        running = false; 
-                        break;
-                } // switch
-            } // while event
+           processEvents();
+        
+            if(running){
+                render();
+            }
         } // while running
 }
 
-GameEngine engine;
+bool GameEngine::setBackgroundImage(const std::string& imagePath){
+    SDL_Texture* image = IMG_LoadTexture(renderer, imagePath.c_str());
+    if (!image) {
+        std::cerr << "Could not load background " << imagePath
+                  << ": " << SDL_GetError() << '\n';
+        return false;
+    }
+
+    SDL_DestroyTexture(background);
+    background = image;
+    return true;
+}
+
+void GameEngine::processEvents(){
+     SDL_Event event;
+            while (SDL_PollEvent(&event)){
+                switch (event.type){
+                    case SDL_EVENT_QUIT:
+                        stop();
+                        break;
+                } // switch
+            } // while event
+}
+
+void GameEngine::render(){
+    SDL_SetRenderDrawColor(renderer, 45, 20, 75, 255);
+    SDL_RenderClear(renderer);
+
+    if (background && !SDL_RenderTexture(renderer, background, nullptr, nullptr)) {
+            std::cerr << "Could not draw background: " << SDL_GetError() << '\n';
+    }
+
+    
+     SDL_RenderPresent(renderer);
+}
+
+void GameEngine::stop(){
+    running = false; 
+}
+
+int GameEngine::getWidth() const{
+    return width;
+}
+
+int GameEngine::getHeight() const{
+    return height;
+}
+
+void GameEngine::addSprite(spritePointer sprite){
+    pendingAddtions.push_back(sprite);
+}
+
+GameEngine engine{constants::gScreenWidth, constants::gScreenHeight};
