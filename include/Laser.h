@@ -1,4 +1,4 @@
-class Laser{
+class Laser: public Sprite{
     private:
     float speed = 4.0f;
 

@@ -8,16 +8,16 @@
     image{imagePath}
     {}
 
-    float Sprite::getX(){
+    float Sprite::getX() const{
         return x;
     }
-    float Sprite::getY(){
+    float Sprite::getY() const{
         return y;
     }
-    float Sprite::getWidth(){
+    float Sprite::getWidth() const{
         return width;
     }
-    float Sprite::getHeight(){
+    float Sprite::getHeight() const{
         return height;
     }
     bool Sprite::overlaps(const Sprite& other)const{

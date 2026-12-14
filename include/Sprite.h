@@ -8,17 +8,19 @@ class Sprite{
     float height;
     SDL_Texture* image;
 
+    protected:
+    void setX(float x);
+    void setY(float y);
+
 
     public:
     Sprite(float corX, float corY, float wid, float heig,SDL_Texture* imagePath);
     virtual ~Sprite() = default;
     virtual void update() = 0;
-    float getX();
-    float getY();
-    float getWidth();
-    float getHeight();
-    void setX(float newX);
-    void setY(float newY);
+    float getX() const;
+    float getY() const;
+    float getWidth() const;
+    float getHeight() const;
     bool overlaps(const Sprite& other)const;
     
     
