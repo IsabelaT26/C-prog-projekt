@@ -1,3 +1,5 @@
+#pragma once
+
 #include <SDL3/SDL.h>
 
 class Sprite{
@@ -8,13 +10,20 @@ class Sprite{
     float height;
     SDL_Texture* image;
 
+    protected:
+    void setX(float x);
+    void setY(float y);
+
 
     public:
     Sprite(float corX, float corY, float wid, float heig,SDL_Texture* imagePath);
     virtual ~Sprite() = default;
     virtual void update() = 0;
-    float getX();
-    float getY();
-    float getWidth();
-    float getHeight();
+    float getX() const;
+    float getY() const;
+    float getWidth() const;
+    float getHeight() const;
+    bool overlaps(const Sprite& other)const;
+    
+    
 };
