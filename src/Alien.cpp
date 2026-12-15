@@ -5,5 +5,11 @@ Alien::Alien(float corX, float corY, float wid, float heig,SDL_Texture* imagePat
 : Sprite(corX, corY, wid, heig, imagePath){}
 
 void Alien::update(){
-    //ska man ha någon klass som hanterar alla Aliens och man kollar om någon av Aliens nuddar kanterna och då får de byta riktning?
+    // tom eftersom tänker att AlienController ska sköta alla Aliens rörelse
+    
+}
+void Alien::move(float corX, float corY){
+    setX(getX() + corX);
+    setY(getY() + corY);
+
 }

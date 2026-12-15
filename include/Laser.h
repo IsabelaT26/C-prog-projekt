@@ -1,3 +1,4 @@
+#pragma once
 #include "Sprite.h"
 class Laser: public Sprite{
     private:
@@ -5,7 +6,8 @@ class Laser: public Sprite{
 
     public:
     Laser(const Player& player);
-    void update(GameEngine& engine);
+    void update();
 
 
 };
+
