@@ -1,5 +1,5 @@
 #include "Laser.h"
-#include "Player.h" // kanske bara class Player; ??
+#include "Player.h" 
 
 //koordinater och wid och heig ska komma från Player
 Laser::Laser(const Player& player)
