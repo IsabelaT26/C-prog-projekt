@@ -33,4 +33,8 @@
     void Sprite::setY(float newY){
         y = newY;
     }
+
+    void Sprite::draw(SDL_Renderer* renderer){
+        // Temporary stub until the real draw implementation is ready.
+    }
     

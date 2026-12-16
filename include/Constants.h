@@ -12,6 +12,7 @@ namespace constants
    	constexpr std::string gResPath { "./resources/" };
 	// PATH'S TO ALL YOUR EXTERNAL RESOURCES using 'gResPath'
 	const std::string background_str{gResPath + "images/backgroundImage.jpeg"};
+	const std::string laser_img_str{gResPath + "/images/laser.png"};
     const std::string sample_str { gResPath + "sounds/sample.wav"};
 }
 

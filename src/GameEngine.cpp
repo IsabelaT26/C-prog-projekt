@@ -35,6 +35,7 @@ void GameEngine::run(){
            processEvents();
         
             if(running){
+                applySpriteChanges();
                 render();
             }
         } // while running
@@ -70,6 +71,10 @@ void GameEngine::render(){
 
     if (background && !SDL_RenderTexture(renderer, background, nullptr, nullptr)) {
             std::cerr << "Could not draw background: " << SDL_GetError() << '\n';
+    }
+
+    for(const auto& s :sprites){
+        s->draw(renderer);
     }
 
     
@@ -115,5 +120,21 @@ void GameEngine::applySpriteChanges(){
     
 }
 
+SDL_Texture* GameEngine::loadTexture(const std::string& imagePath) {
+    auto existing = textures.find(imagePath);
+    if (existing != textures.end()) {
+        return existing->second;
+    }
+
+    SDL_Texture* image = IMG_LoadTexture(renderer, imagePath.c_str());
+    if (!image) {
+        std::cerr << "Could not load texture " << imagePath
+                  << ": " << SDL_GetError() << '\n';
+        return nullptr;
+    }
+
+    textures.emplace(imagePath, image);
+    return image;
+}
 
 GameEngine engine{constants::gScreenWidth, constants::gScreenHeight};

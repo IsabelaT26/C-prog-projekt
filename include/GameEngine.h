@@ -5,6 +5,7 @@
 #include "Sprite.h"
 #include <memory>
 #include <vector>
+#include <unordered_map>
 
 
 typedef std::unique_ptr<Sprite> spritePointer;
@@ -19,7 +20,8 @@ public:
     int getHeight() const;
     void addSprite(spritePointer sprite);
     void removeSprite(Sprite& sprite);
-    void applySpriteChanges();
+    
+    SDL_Texture* loadTexture(const std::string& imagePath);
 private:
     SDL_Window* window;
     SDL_Renderer* renderer;
@@ -29,9 +31,11 @@ private:
     std::vector<spritePointer> pendingAdditions;
     std::vector<spritePointer> sprites;
     std::vector<Sprite*> pendingRemovals;
+    std::unordered_map<std::string, SDL_Texture*> textures;
     bool running;
     void processEvents();
     void render();
+    void applySpriteChanges();
 };
 
 extern GameEngine engine;

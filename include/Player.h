@@ -12,7 +12,7 @@ class Player : public Sprite{
     
 
     public:
-    Player(float x, float y);
+    Player(float x, float y, float width, float height, SDL_Texture* image);
     void onKeyLeft();
     void onKeyRight();
     void shoot(GameEngine& engine);

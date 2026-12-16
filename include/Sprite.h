@@ -3,12 +3,14 @@
 #include <SDL3/SDL.h>
 
 class Sprite{
+    friend class GameEngine;
     private:
     float x;
     float y;
     float width;
     float height;
     SDL_Texture* image;
+    void draw(SDL_Renderer* renderer);
 
     protected:
     void setX(float x);
