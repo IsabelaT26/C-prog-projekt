@@ -1,11 +1,19 @@
 #include "Laser.h"
 #include "Player.h" 
+#include <SDL3/SDL.h>
+#include <SDL3_image/SDL_image.h>
+#include<Constants.h>
 
 //koordinater och wid och heig ska komma från Player
-Laser::Laser(const Player& player)
-: Sprite(player.getX() + (player.getWidth() / 2.0) - (10 / 2), player.getY() - 22, 10, 22, IMG_LoadTexture("resources/images/laser.png")){
-    
-}
+Laser::Laser(const Player& player, SDL_Texture* image)
+    : Sprite(
+          player.getX() + player.getWidth() / 2.0f - 5.0f,
+          player.getY() - 22.0f,
+          10.0f,
+          22.0f,
+          image)
+{}
+
 void Laser::update(){
     setY(getY() - speed);
 }

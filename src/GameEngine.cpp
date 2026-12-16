@@ -35,6 +35,7 @@ void GameEngine::run(){
            processEvents();
         
             if(running){
+                applySpriteChanges();
                 render();
             }
         } // while running
@@ -72,6 +73,10 @@ void GameEngine::render(){
             std::cerr << "Could not draw background: " << SDL_GetError() << '\n';
     }
 
+    for(const auto& s :sprites){
+        s->draw(renderer);
+    }
+
     
      SDL_RenderPresent(renderer);
 }
@@ -88,8 +93,48 @@ int GameEngine::getHeight() const{
     return height;
 }
 
-void GameEngine::addSprite(spritePointer sprite){
-    pendingAddtions.push_back(sprite);
+void GameEngine::addSprite(spritePointer sprite) {
+    pendingAdditions.push_back(std::move(sprite));
+}
+
+void GameEngine::removeSprite(Sprite& sprite){
+    pendingRemovals.push_back(&sprite);
+}
+
+void GameEngine::applySpriteChanges(){
+    for(auto& spr : pendingAdditions){
+        sprites.push_back(std::move(spr));
+    }
+    pendingAdditions.clear();
+
+    for(Sprite* spr : pendingRemovals){
+        for(int pos = 0; pos < sprites.size(); pos++){
+            auto iter = sprites.begin() + pos;
+            if (spr == iter->get()) {
+                sprites.erase(iter);
+                break;
+            }
+        } 
+    } 
+            pendingRemovals.clear();
+    
+}
+
+SDL_Texture* GameEngine::loadTexture(const std::string& imagePath) {
+    auto existing = textures.find(imagePath);
+    if (existing != textures.end()) {
+        return existing->second;
+    }
+
+    SDL_Texture* image = IMG_LoadTexture(renderer, imagePath.c_str());
+    if (!image) {
+        std::cerr << "Could not load texture " << imagePath
+                  << ": " << SDL_GetError() << '\n';
+        return nullptr;
+    }
+
+    textures.emplace(imagePath, image);
+    return image;
 }
 
 GameEngine engine{constants::gScreenWidth, constants::gScreenHeight};
