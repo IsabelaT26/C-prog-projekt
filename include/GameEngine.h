@@ -18,14 +18,17 @@ public:
     int getWidth() const;
     int getHeight() const;
     void addSprite(spritePointer sprite);
+    void removeSprite(Sprite& sprite);
+    void applySpriteChanges();
 private:
     SDL_Window* window;
     SDL_Renderer* renderer;
     SDL_Texture* background = nullptr;
     int width;
     int height;
-    std::vector<spritePointer> pendingAddtions;
-    std::vector<spritePointer> pendingRemovals;
+    std::vector<spritePointer> pendingAdditions;
+    std::vector<spritePointer> sprites;
+    std::vector<Sprite*> pendingRemovals;
     bool running;
     void processEvents();
     void render();

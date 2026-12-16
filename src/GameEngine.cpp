@@ -88,8 +88,32 @@ int GameEngine::getHeight() const{
     return height;
 }
 
-void GameEngine::addSprite(spritePointer sprite){
-    pendingAddtions.push_back(sprite);
+void GameEngine::addSprite(spritePointer sprite) {
+    pendingAdditions.push_back(std::move(sprite));
 }
+
+void GameEngine::removeSprite(Sprite& sprite){
+    pendingRemovals.push_back(&sprite);
+}
+
+void GameEngine::applySpriteChanges(){
+    for(auto& spr : pendingAdditions){
+        sprites.push_back(std::move(spr));
+    }
+    pendingAdditions.clear();
+
+    for(Sprite* spr : pendingRemovals){
+        for(int pos = 0; pos < sprites.size(); pos++){
+            auto iter = sprites.begin() + pos;
+            if (spr == iter->get()) {
+                sprites.erase(iter);
+                break;
+            }
+        } 
+    } 
+            pendingRemovals.clear();
+    
+}
+
 
 GameEngine engine{constants::gScreenWidth, constants::gScreenHeight};
