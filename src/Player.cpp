@@ -19,3 +19,7 @@ void Player::shoot(GameEngine& engine) {
         engine.addSprite(std::make_unique<Laser>(*this, image));
     }
 }
+
+void Player::update(){
+
+}

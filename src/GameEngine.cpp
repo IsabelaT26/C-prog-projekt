@@ -61,6 +61,24 @@ void GameEngine::processEvents(){
                     case SDL_EVENT_QUIT:
                         stop();
                         break;
+                    case SDL_EVENT_KEY_DOWN:
+                    //if kollar om man trycker på en key länge
+                    if (event.key.repeat){
+                        break;
+                    }
+                    
+                    if (event.key.key == SDLK_LEFT){
+                       // player.moveLeft(); ska man skicka bara till Player eller alla Sprites??
+                    } // vänster
+                    if (event.key.key == SDLK_RIGHT){
+                        //player.moveRight();
+                    } // höger
+                    if (event.key.key == SDLK_SPACE){
+                        //player.shoot();
+                    }
+                    break;
+
+
                 } // switch
             } // while event
 }
@@ -136,5 +154,7 @@ SDL_Texture* GameEngine::loadTexture(const std::string& imagePath) {
     textures.emplace(imagePath, image);
     return image;
 }
+
+
 
 GameEngine engine{constants::gScreenWidth, constants::gScreenHeight};
