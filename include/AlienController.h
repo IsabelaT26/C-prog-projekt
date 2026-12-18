@@ -11,6 +11,7 @@ class AlienController{
 
     public:
     void update();
+    void createAliens(GameEngine& engine); //ska den ta emot engine eller ej??
 
 
 };

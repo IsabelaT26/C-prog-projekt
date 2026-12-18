@@ -35,6 +35,13 @@
     }
 
     void Sprite::draw(SDL_Renderer* renderer){
-        // Temporary stub until the real draw implementation is ready.
+
+        SDL_FRect rectangel={
+            x, y, width, height
+
+
+        };
+        SDL_RenderTexture(renderer, image, nullptr, &rectangel );
+        
     }
     
