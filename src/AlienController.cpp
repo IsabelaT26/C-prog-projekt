@@ -1,5 +1,7 @@
 #include "AlienController.h"
 #include <memory>
+#include "GameEngine.h" // men vi kanske kommer ha global variabel för fönstrets width??
+#include <algorithm>
 
 void AlienController::update(GameEngine& engine){
 
@@ -49,5 +51,18 @@ void AlienController::createAliens(GameEngine& engine){
 
     }
 
+
+}
+
+void AlienController::removeAlien(Alien* alien){
+    aliens.erase(
+        std::remove(aliens.begin(), aliens.end(), alien),
+        aliens.end()
+    );
+
+        
+
+
+    
 
 }

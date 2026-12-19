@@ -20,6 +20,8 @@ public:
     int getHeight() const;
     void addSprite(spritePointer sprite);
     void removeSprite(Sprite& sprite);
+    const std::vector<std::unique_ptr<Sprite>>& getSprites() const; //att bara läsa Sprites bra idee eller ej??
+
     
     SDL_Texture* loadTexture(const std::string& imagePath);
 private:

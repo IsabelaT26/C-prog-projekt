@@ -150,6 +150,10 @@ SDL_Texture* GameEngine::loadTexture(const std::string& imagePath) {
     return image;
 }
 
+const std::vector<std::unique_ptr<Sprite>>& GameEngine::getSprites() const{
+    return sprites;
+}
+
 
 
 GameEngine engine{constants::gScreenWidth, constants::gScreenHeight};

@@ -13,6 +13,7 @@ class AlienController{
     public:
     void update(GameEngine& engine);
     void createAliens(GameEngine& engine); 
+    void removeAlien(Alien* alien);
 
 
 };
