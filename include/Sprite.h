@@ -19,6 +19,7 @@ class Sprite{
 
     public:
     Sprite(float corX, float corY, float wid, float heig,SDL_Texture* imagePath);
+    virtual void onKeyDown(SDL_Keycode key, GameEngine& engine);
     virtual ~Sprite() = default;
     virtual void update() = 0;
     float getX() const;

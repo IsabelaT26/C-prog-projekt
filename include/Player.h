@@ -17,5 +17,6 @@ class Player : public Sprite{
     void onKeyRight();
     void shoot(GameEngine& engine);
     void Player::update() override;
+    void onKeyDown(SDL_Keycode key, GameEngine& engine) override;
 
 };

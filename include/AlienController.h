@@ -2,16 +2,18 @@
 
 #include "Alien.h"
 #include <vector>
+class GameEngine;
 
 class AlienController{
     private:
-    std::vector<Alien> aliens;
+    std::vector<Alien*> aliens;
     int direction = 1;
     float speed = 4.0f;
 
     public:
-    void update();
-    void createAliens(GameEngine& engine); //ska den ta emot engine eller ej??
+    void update(GameEngine& engine);
+    void createAliens(GameEngine& engine); 
+    void removeAlien(Alien* alien);
 
 
 };

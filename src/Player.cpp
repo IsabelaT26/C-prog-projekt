@@ -23,3 +23,17 @@ void Player::shoot(GameEngine& engine) {
 void Player::update(){
 
 }
+void Player::onKeyDown(SDL_Keycode key, GameEngine& engine){
+                    if (key == SDLK_LEFT){
+                        onKeyLeft(); 
+                    } // vänster
+                    if (key == SDLK_RIGHT){
+                        onKeyRight();
+                    } // höger
+                    if (key == SDLK_SPACE){
+                        shoot(engine);
+                    }
+                    
+
+
+}

@@ -1,13 +1,68 @@
 #include "AlienController.h"
+#include <memory>
+#include "GameEngine.h" // men vi kanske kommer ha global variabel för fönstrets width??
+#include <algorithm>
 
-void AlienController::update(){
-    //gå bara i en direction, ska Engine kolla när de nuddar ena sida och ändra direction? men metoden
-    //behöver nog också veta när ska man sluta gå i en direction
+void AlienController::update(GameEngine& engine){
+
+    if (!aliens.empty()){
+    
+    int max_X = aliens[0]->getX();
+    int min_X = aliens[0]->getX();
+    
 
     for (auto& alien: aliens){
-        alien.move(speed * direction, 0);
+        if ((max_X < alien->getX() + alien->getWidth())){
+            max_X = alien->getX() + alien->getWidth();
+            
+        }
+        if(min_X > alien -> getX()){
+            min_X = alien -> getX();
+        }}
+
+
+        if (max_X >= engine.getWidth()){
+            direction = -1;
+            
+        }else if (min_X <= 0){
+            direction = 1;
+        }
+        
+    
+
+    for (auto& alien: aliens){
+        alien->move(speed * direction, 0);
+
+    }
+}
+}
+
+void AlienController::createAliens(GameEngine& engine){
+    for (int i = 0; i < 2; i++){
+        for (int j = 0; j < 4; j++){
+            int xPos = 0 + j * 15; //startX + j x * avstånd
+            int yPos = 0 + i * 15;
+            std::unique_ptr<Alien> a1 = std::make_unique<Alien>(xPos, yPos, 10, 10, "imageForAlien.png"); // hitta bild för alien
+            Alien* a2 = a1.get();
+            aliens.push_back(a2);
+            engine.addSprite(std::move(a1));
+        }
+
+
     }
 
 
+}
+
+void AlienController::removeAlien(Alien* alien){
+    aliens.erase(
+        std::remove(aliens.begin(), aliens.end(), alien),
+        aliens.end()
+    );
+
+        
+
+
+    
 
 }
