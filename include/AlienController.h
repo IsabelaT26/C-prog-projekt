@@ -2,6 +2,7 @@
 
 #include "Alien.h"
 #include <vector>
+class GameEngine;
 
 class AlienController{
     private:
@@ -11,7 +12,7 @@ class AlienController{
 
     public:
     void update();
-    void createAliens(GameEngine& engine); //ska den ta emot engine eller ej??
+    void createAliens(GameEngine& engine); 
 
 
 };
