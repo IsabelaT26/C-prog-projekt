@@ -6,9 +6,11 @@
 #include <memory>
 #include <vector>
 #include <unordered_map>
+#include "Updatable.h"
 
 
 typedef std::unique_ptr<Sprite> spritePointer;
+typedef std::unique_ptr<Updatable> updatablePtr;
 class GameEngine{
 public:
     GameEngine(int width, int height);
@@ -20,6 +22,8 @@ public:
     int getHeight() const;
     void addSprite(spritePointer sprite);
     void removeSprite(Sprite& sprite);
+
+    void addUpdatable(updatablePtr item);
     
     SDL_Texture* loadTexture(const std::string& imagePath);
 private:
@@ -31,6 +35,7 @@ private:
     std::vector<spritePointer> pendingAdditions;
     std::vector<spritePointer> sprites;
     std::vector<Sprite*> pendingRemovals;
+    std::vector<updatablePtr> updatables;
     std::unordered_map<std::string, SDL_Texture*> textures;
     bool running;
     void processEvents();
