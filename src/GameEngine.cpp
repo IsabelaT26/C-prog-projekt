@@ -38,6 +38,7 @@ void GameEngine::run(){
             if(running){
                 updateUpdatables();
                 updateSprites();
+                checkCollisions();
                 applySpriteChanges();
                 render();
             }
@@ -181,6 +182,21 @@ void GameEngine::updateUpdatables(){
     }
 }
 
+void GameEngine::checkCollisions(){
+    if(!collisionHandler){
+        return;
+    }
+    for(std::size_t i = 0; i < sprites.size(); i++){
+        for(std::size_t j = i + 1; j < sprites.size(); j++){
+            if(sprites[i]->overlaps(*sprites[j])){
+                collisionHandler(*sprites[i],*sprites[j]);
+            }
+        }
+    }
+}
 
+void GameEngine::setCollisionHandler(std::function<void(Sprite&, Sprite&)> handler){
+    collisionHandler = std::move(handler);
+}
 
 GameEngine engine{constants::gScreenWidth, constants::gScreenHeight};

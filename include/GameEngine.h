@@ -7,7 +7,7 @@
 #include <vector>
 #include <unordered_map>
 #include "Updatable.h"
-
+#include <functional>
 
 typedef std::unique_ptr<Sprite> spritePointer;
 typedef std::unique_ptr<Updatable> updatablePtr;
@@ -20,11 +20,14 @@ public:
     void stop();
     int getWidth() const;
     int getHeight() const;
+
     void addSprite(spritePointer sprite);
     void removeSprite(Sprite& sprite);
-
     void addUpdatable(updatablePtr item);
     void updateSprites();
+
+    void setCollisionHandler(std::function<void(Sprite&, Sprite&)> handler);
+
     
     SDL_Texture* loadTexture(const std::string& imagePath);
 private:
@@ -38,6 +41,7 @@ private:
     std::vector<Sprite*> pendingRemovals;
     std::vector<updatablePtr> updatables;
     std::unordered_map<std::string, SDL_Texture*> textures;
+    std::function<void(Sprite&, Sprite&)> collisionHandler;
     bool running;
     void processEvents();
     void render();
