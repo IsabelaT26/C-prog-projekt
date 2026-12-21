@@ -24,6 +24,7 @@ public:
     void removeSprite(Sprite& sprite);
 
     void addUpdatable(updatablePtr item);
+    void updateSprites();
     
     SDL_Texture* loadTexture(const std::string& imagePath);
 private:
@@ -41,6 +42,8 @@ private:
     void processEvents();
     void render();
     void applySpriteChanges();
+    void updateUpdatables();
+    void checkCollisions();
 };
 
 extern GameEngine engine;

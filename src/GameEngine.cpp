@@ -31,10 +31,13 @@ GameEngine::~GameEngine(){
 
 void GameEngine::run(){
     running = true;
+    applySpriteChanges();
         while (running){
            processEvents();
         
             if(running){
+                updateUpdatables();
+                updateSprites();
                 applySpriteChanges();
                 render();
             }
@@ -62,10 +65,28 @@ void GameEngine::processEvents(){
                         stop();
                         break;
                     case SDL_EVENT_KEY_DOWN:
+                        if (event.key.repeat) {
+                            break;
+                        }
                         for(auto& sprite: sprites){
-                            sprite.onKeyDown(event.key.key, engine);
+                            sprite->onKeyDown(event.key.key, *this);
                         }
                     break;
+                    case SDL_EVENT_KEY_UP:
+                        for(auto& sprite: sprites){
+                            sprite-> onKeyUp(event.key.key, *this);
+                        }
+                    break;   
+                    case SDL_EVENT_MOUSE_BUTTON_DOWN:
+                        for(auto& sprite: sprites){
+                            sprite-> onMouseDown(event.button.button,event.button.x, event.button.y, *this);
+                        }
+                        break;
+                    case SDL_EVENT_MOUSE_BUTTON_UP:
+                        for(auto& sprite: sprites){
+                            sprite-> onMouseUp(event.button.button,event.button.x, event.button.y, *this);
+                        }
+                        break;
 
 
                 } // switch
@@ -127,6 +148,12 @@ void GameEngine::applySpriteChanges(){
     
 }
 
+void GameEngine::updateSprites(){
+    for(auto& sprite : sprites){
+        sprite->update(*this);
+    }
+}
+
 SDL_Texture* GameEngine::loadTexture(const std::string& imagePath) {
     auto existing = textures.find(imagePath);
     if (existing != textures.end()) {
@@ -142,6 +169,16 @@ SDL_Texture* GameEngine::loadTexture(const std::string& imagePath) {
 
     textures.emplace(imagePath, image);
     return image;
+}
+
+void GameEngine::addUpdatable(updatablePtr item){
+    updatables.push_back(std::move(item));
+}
+
+void GameEngine::updateUpdatables(){
+    for(auto& u : updatables){
+        u->update(*this);
+    }
 }
 
 
