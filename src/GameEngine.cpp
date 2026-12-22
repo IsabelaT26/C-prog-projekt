@@ -6,19 +6,35 @@
 
 GameEngine::GameEngine(int width, int height){
     this->width = width;
-    this-> height = height;
+    this->height = height;
+
     if (!SDL_Init(SDL_INIT_VIDEO)) {
-        std::fprintf(stderr, "SDL_Init: %s\n", SDL_GetError());
-    }
-    window = SDL_CreateWindow("GUIExempel", width, height,0);
-    if (!window){
-        std::cerr << "Error 0: " << SDL_GetError() << std::endl;
+        std::cerr << "SDL_Init: " << SDL_GetError() << std::endl;
         std::exit(EXIT_FAILURE);
     }
-    renderer = SDL_CreateRenderer(window, NULL);
+
+    if (!TTF_Init()) {
+        std::cerr << "TTF_Init: " << SDL_GetError() << std::endl;
+        SDL_Quit();
+        std::exit(EXIT_FAILURE);
+    }
+
+    window = SDL_CreateWindow("GUIExempel", width, height, 0);
+
+    if (!window){
+        std::cerr << "Error 0: " << SDL_GetError() << std::endl;
+        TTF_Quit();
+        SDL_Quit();
+        std::exit(EXIT_FAILURE);
+    }
+
+    renderer = SDL_CreateRenderer(window, nullptr);
+
     if (!renderer){
-        SDL_DestroyWindow(window);
         std::cerr << "Error 1: " << SDL_GetError() << std::endl;
+        SDL_DestroyWindow(window);
+        TTF_Quit();
+        SDL_Quit();
         std::exit(EXIT_FAILURE);
     }
 }
@@ -26,6 +42,7 @@ GameEngine::GameEngine(int width, int height){
 GameEngine::~GameEngine(){
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
+    TTF_Quit();
     SDL_Quit();
 }
 

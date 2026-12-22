@@ -7,7 +7,7 @@ class Laser: public Sprite{
 
     public:
     Laser(const Player& player, SDL_Texture* image);
-    void update();
+    void update(GameEngine& engine) override;
 
 
 };

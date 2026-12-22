@@ -1,7 +1,9 @@
 #include "Game.h"
 #include <memory>
 #include <utility>
+#include "Player.h"
 
+/*
 Game::Game()
     : engine(900, 900){
         createSprites();
@@ -14,3 +16,5 @@ alienController.createAliens(engine);
 
 
 }    
+
+*/

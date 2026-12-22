@@ -16,6 +16,6 @@ class Player : public Sprite{
     void onKeyLeft();
     void onKeyRight();
     void shoot(GameEngine& engine);
-    void Player::update() override;
+    void update(GameEngine& engine) override;
 
 };

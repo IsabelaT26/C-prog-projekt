@@ -20,6 +20,6 @@ void Player::shoot(GameEngine& engine) {
     }
 }
 
-void Player::update(){
+void Player::update(GameEngine& engine){
 
 }

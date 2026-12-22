@@ -44,4 +44,12 @@
         SDL_RenderTexture(renderer, image, nullptr, &rectangel );
         
     }
+
+    void Sprite::onKeyDown(SDL_Keycode key, GameEngine& engine){}
+
+    void Sprite::onKeyUp(SDL_Keycode key, GameEngine& engine){}
+
+    void Sprite::onMouseDown(Uint8 button, float x, float y, GameEngine& engine){}
+
+    void Sprite::onMouseUp(Uint8 button, float x, float y, GameEngine& engine){}
     

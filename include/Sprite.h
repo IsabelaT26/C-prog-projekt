@@ -3,6 +3,8 @@
 #include <SDL3/SDL.h>
 #include "Updatable.h"
 
+class GameEngine;
+
 class Sprite: public Updatable{
     friend class GameEngine;
     private:
