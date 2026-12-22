@@ -8,39 +8,16 @@ AlienController::AlienController(float speed, float dropDistance)
     :speed(speed), dropDistance(dropDistance){}
 
 void AlienController::update(GameEngine& engine){
-    // använd wouldHitEdge och moveAll metods
-
     if (!aliens.empty()){
-    
-    float max_X = aliens[0]->getX();
-    float min_X = aliens[0]->getX();
-    
-
-    for (auto& alien: aliens){
-        if ((max_X < alien->getX() + alien->getWidth())){
-            max_X = alien->getX() + alien->getWidth();
-            
-        }
-        if(min_X > alien -> getX()){
-            min_X = alien -> getX();
-        }}
-
-
-        if (max_X >= engine.getWidth()){
-            direction = -1;
-            
-        }else if (min_X <= 0){
-            direction = 1;
-        }
-        
-    
-
-    for (auto& alien: aliens){
-        alien->move(speed * direction, 0);
-
+    float move = speed * direction;
+    if (wouldHitEdge(move, engine)){
+        direction *= - 1.0;
+        moveAll(0, dropDistance);
+    }else{
+        moveAll(move, 0);
     }
-}
-}
+}}
+
 
 void AlienController::createAliens(GameEngine& engine){
     SDL_Texture* alienPicture = engine.loadTexture("resources/images/laser.png"); //ändra bilden sedan
@@ -59,24 +36,32 @@ void AlienController::removeAlien(Alien& alien){
         std::remove(aliens.begin(), aliens.end(), &alien),
         aliens.end()
     );
-
-        
-
-
-    
-
 }
 
 void AlienController::addAlien(Alien& alien){
     aliens.push_back(&alien);
+    countingAliens++;
 }
 
 bool AlienController::wouldHitEdge(float dx, GameEngine& engine) const{
-
-
+    for (Alien* alien: aliens){
+        if ((alien->getX() + alien->getWidth() + dx) > engine.getWidth()){
+            return true;
+        }
+        if ((alien->getX() + dx ) < 0){
+            return true;
+        }
+    }
+    return false;
 }
 
 void AlienController::moveAll(float dx, float dy){
+    for (Alien* alien : aliens){
+        alien->move(dx, dy);
+    }
 
+}
 
+int AlienController::getAlienCount() const{
+    return countingAliens;
 }

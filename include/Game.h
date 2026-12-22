@@ -1,12 +1,13 @@
 #pragma once
 #include "GameEngine.h"
 #include "AlienController.h"
+#include <memory>
 
 
 class Game{
     private:
     GameEngine engine;
-    AlienController alienController;
+    std::unique_ptr<AlienController> alienController;
     int score;
     int remainingAliens;
 

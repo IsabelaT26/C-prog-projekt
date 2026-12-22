@@ -4,12 +4,17 @@
 #include "Player.h" //eftersom vi skapar objekt
 #include "Laser.h"
 
-/*
-Game::Game()
-    : engine(900, 900){
-        createSprites();
-    }
 
+Game::Game()
+    : engine(900, 900), alienController(std::make_unique <AlienController>(4.0f, 2.0f)){
+        alienController->createAliens(engine);
+        remainingAliens = alienController->getAlienCount();
+        engine.addUpdatable(std::move(alienController));
+        score = 0;
+        
+        
+    }
+/*
 void Game::createSprites(){
 auto p1 = std::make_unique<Player>(5, 10, 15, 15, "player.jpg"); // hitta någon bild på Player och lägg i constans
 engine.addSprite(std::move(p1));
