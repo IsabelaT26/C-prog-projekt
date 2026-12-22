@@ -1,19 +1,25 @@
 #pragma once
 
-#include "Alien.h"
 #include <vector>
+#include "Updatable.h"
+class Alien;
 class GameEngine;
 
-class AlienController{
-    private:
+
+class AlienController : public Updatable {
+public:
+    AlienController(float speed, float dropDistance);
+    void addAlien(Alien& alien);
+    void removeAlien(Alien& alien);
+    void update(GameEngine& engine) override;
+    void createAliens(GameEngine& engine);
+
+private:
     std::vector<Alien*> aliens;
-    int direction = 1;
-    float speed = 4.0f;
+    float speed;
+    int direction = 1; 
+    float dropDistance;//determines how far the aliens descends when reaching a boundary.
 
-    public:
-    void update(GameEngine& engine);
-    void createAliens(GameEngine& engine); 
-    void removeAlien(Alien* alien);
-
-
+    bool wouldHitEdge(float dx, GameEngine& engine) const;
+    void moveAll(float dx, float dy);
 };

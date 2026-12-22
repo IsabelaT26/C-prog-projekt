@@ -4,6 +4,7 @@
 #include "Player.h" //eftersom vi skapar objekt
 #include "Laser.h"
 
+/*
 Game::Game()
     : engine(900, 900){
         createSprites();
@@ -56,3 +57,4 @@ int Game::getScore() const{
 void Game::increaseScore(){
     score++;
     }
+*/

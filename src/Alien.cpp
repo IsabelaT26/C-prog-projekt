@@ -4,7 +4,7 @@
 Alien::Alien(float corX, float corY, float wid, float heig,SDL_Texture* imagePath)
 : Sprite(corX, corY, wid, heig, imagePath){}
 
-void Alien::update(){
+void Alien::update(GameEngine& engine){
     // tom eftersom tänker att AlienController ska sköta alla Aliens rörelse
     
 }

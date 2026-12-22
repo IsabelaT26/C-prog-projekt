@@ -6,7 +6,7 @@ class Alien: public Sprite{
 
     public:
     Alien(float corX, float corY, float wid, float heig,SDL_Texture* imagePath);
-    void update();
+    void update(GameEngine& engine) override;
     void move(float corX, float corY);
 
 

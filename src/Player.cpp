@@ -20,7 +20,7 @@ void Player::shoot(GameEngine& engine) {
     }
 }
 
-void Player::update(){
+void Player::update(GameEngine& engine){
 
 }
 void Player::onKeyDown(SDL_Keycode key, GameEngine& engine){

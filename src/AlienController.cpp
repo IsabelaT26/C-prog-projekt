@@ -3,6 +3,9 @@
 #include "GameEngine.h" // men vi kanske kommer ha global variabel för fönstrets width??
 #include <algorithm>
 
+AlienController::AlienController(float speed, float dropDistance)
+    :speed(speed), dropDistance(dropDistance){}
+
 void AlienController::update(GameEngine& engine){
 
     if (!aliens.empty()){
@@ -47,16 +50,11 @@ void AlienController::createAliens(GameEngine& engine){
             aliens.push_back(a2);
             engine.addSprite(std::move(a1));
         }
+}}
 
-
-    }
-
-
-}
-
-void AlienController::removeAlien(Alien* alien){
+void AlienController::removeAlien(Alien& alien){
     aliens.erase(
-        std::remove(aliens.begin(), aliens.end(), alien),
+        std::remove(aliens.begin(), aliens.end(), &alien),
         aliens.end()
     );
 
@@ -65,4 +63,18 @@ void AlienController::removeAlien(Alien* alien){
 
     
 
+}
+
+void AlienController::addAlien(Alien& alien){
+    aliens.push_back(&alien);
+}
+
+bool AlienController::wouldHitEdge(float dx, GameEngine& engine) const{
+
+
+}
+
+void AlienController::moveAll(float dx, float dy){
+
+    
 }
