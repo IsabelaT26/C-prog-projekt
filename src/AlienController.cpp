@@ -8,11 +8,12 @@ AlienController::AlienController(float speed, float dropDistance)
     :speed(speed), dropDistance(dropDistance){}
 
 void AlienController::update(GameEngine& engine){
+    // använd wouldHitEdge och moveAll metods
 
     if (!aliens.empty()){
     
-    int max_X = aliens[0]->getX();
-    int min_X = aliens[0]->getX();
+    float max_X = aliens[0]->getX();
+    float min_X = aliens[0]->getX();
     
 
     for (auto& alien: aliens){
@@ -48,8 +49,7 @@ void AlienController::createAliens(GameEngine& engine){
             int xPos = 0 + j * 15; //startX + j x * avstånd
             int yPos = 0 + i * 15;
             std::unique_ptr<Alien> a1 = std::make_unique<Alien>(xPos, yPos, 10, 10, alienPicture); // hitta bild för alien
-            Alien* a2 = a1.get();
-            aliens.push_back(a2);
+            addAlien(*a1);
             engine.addSprite(std::move(a1));
         }
 }}

@@ -19,28 +19,28 @@ alienController.createAliens(engine);
 }
 
 void Game::handleCollision(Sprite& first, Sprite& second){
-    if (first.overlaps(second)){
+    
         auto first_Sprite = dynamic_cast<Laser*>(&first);
         auto second_Sprite = dynamic_cast<Alien*>(&second);
 
         if (first_Sprite != nullptr && second_Sprite != nullptr){
-            alienController.removeAlien(second_Sprite);
+            alienController.removeAlien(*second_Sprite);
             engine.removeSprite(*first_Sprite);
             engine.removeSprite(*second_Sprite);
             increaseScore();
 
-            //hantera
+            return;
         }
         auto first_Sprite_alt = dynamic_cast<Alien*>(&first);
         auto second_Sprite_alt = dynamic_cast<Laser*>(&second);
 
         if(first_Sprite_alt != nullptr && second_Sprite_alt != nullptr){
-            alienController.removeAlien(first_Sprite_alt);
+            alienController.removeAlien(*first_Sprite_alt);
             engine.removeSprite(*first_Sprite_alt);
             engine.removeSprite(*second_Sprite_alt);
             increaseScore();
-
-            //hantera
+            return;
+            
         }
         
 
