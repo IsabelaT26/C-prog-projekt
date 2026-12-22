@@ -1,8 +1,11 @@
 #pragma once
 
 #include <SDL3/SDL.h>
+#include "Updatable.h"
 
-class Sprite{
+class GameEngine;
+
+class Sprite: public Updatable{
     friend class GameEngine;
     private:
     float x;
@@ -20,7 +23,10 @@ class Sprite{
     public:
     Sprite(float corX, float corY, float wid, float heig,SDL_Texture* imagePath);
     virtual ~Sprite() = default;
-    virtual void update() = 0;
+    virtual void onKeyDown(SDL_Keycode key, GameEngine& engine);
+    virtual void onKeyUp(SDL_Keycode key, GameEngine& engine);
+    virtual void onMouseDown(Uint8 button, float x, float y, GameEngine& engine);
+    virtual void onMouseUp(Uint8 button, float x, float y, GameEngine& engine);
     float getX() const;
     float getY() const;
     float getWidth() const;

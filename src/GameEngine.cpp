@@ -6,35 +6,59 @@
 
 GameEngine::GameEngine(int width, int height){
     this->width = width;
-    this-> height = height;
+    this->height = height;
+
     if (!SDL_Init(SDL_INIT_VIDEO)) {
-        std::fprintf(stderr, "SDL_Init: %s\n", SDL_GetError());
-    }
-    window = SDL_CreateWindow("GUIExempel", width, height,0);
-    if (!window){
-        std::cerr << "Error 0: " << SDL_GetError() << std::endl;
+        std::cerr << "SDL_Init: " << SDL_GetError() << std::endl;
         std::exit(EXIT_FAILURE);
     }
-    renderer = SDL_CreateRenderer(window, NULL);
+
+    if (!TTF_Init()) {
+        std::cerr << "TTF_Init: " << SDL_GetError() << std::endl;
+        SDL_Quit();
+        std::exit(EXIT_FAILURE);
+    }
+
+    window = SDL_CreateWindow("GUIExempel", width, height, 0);
+
+    if (!window){
+        std::cerr << "Error 0: " << SDL_GetError() << std::endl;
+        TTF_Quit();
+        SDL_Quit();
+        std::exit(EXIT_FAILURE);
+    }
+
+    renderer = SDL_CreateRenderer(window, nullptr);
+
     if (!renderer){
-        SDL_DestroyWindow(window);
         std::cerr << "Error 1: " << SDL_GetError() << std::endl;
+        SDL_DestroyWindow(window);
+        TTF_Quit();
+        SDL_Quit();
         std::exit(EXIT_FAILURE);
     }
 }
 
 GameEngine::~GameEngine(){
+    TTF_CloseFont(font);
+
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
+
+    TTF_Quit();
     SDL_Quit();
 }
 
 void GameEngine::run(){
     running = true;
+    applySpriteChanges();
         while (running){
            processEvents();
         
             if(running){
+                updateUpdatables();
+                updateSprites();
+                checkCollisions();
                 applySpriteChanges();
                 render();
             }
@@ -54,6 +78,19 @@ bool GameEngine::setBackgroundImage(const std::string& imagePath){
     return true;
 }
 
+bool GameEngine::setFont(const std::string& fontPath, float fontSize){
+    TTF_Font* newFont = TTF_OpenFont(fontPath.c_str(), fontSize);
+    if(!newFont){
+        std::cerr << "Could not load font " << fontPath
+                  << ": " << SDL_GetError() << '\n';
+        return false;
+    }
+
+    TTF_CloseFont(font);
+    font = newFont;
+    return true;
+}
+
 void GameEngine::processEvents(){
      SDL_Event event;
             while (SDL_PollEvent(&event)){
@@ -62,21 +99,28 @@ void GameEngine::processEvents(){
                         stop();
                         break;
                     case SDL_EVENT_KEY_DOWN:
-                    //if kollar om man trycker på en key länge
-                    if (event.key.repeat){
-                        break;
-                    }
-                    
-                    if (event.key.key == SDLK_LEFT){
-                       // player.moveLeft(); ska man skicka bara till Player eller alla Sprites??
-                    } // vänster
-                    if (event.key.key == SDLK_RIGHT){
-                        //player.moveRight();
-                    } // höger
-                    if (event.key.key == SDLK_SPACE){
-                        //player.shoot();
-                    }
+                        if (event.key.repeat) {
+                            break;
+                        }
+                        for(auto& sprite: sprites){
+                            sprite->onKeyDown(event.key.key, *this);
+                        }
                     break;
+                    case SDL_EVENT_KEY_UP:
+                        for(auto& sprite: sprites){
+                            sprite-> onKeyUp(event.key.key, *this);
+                        }
+                    break;   
+                    case SDL_EVENT_MOUSE_BUTTON_DOWN:
+                        for(auto& sprite: sprites){
+                            sprite-> onMouseDown(event.button.button,event.button.x, event.button.y, *this);
+                        }
+                        break;
+                    case SDL_EVENT_MOUSE_BUTTON_UP:
+                        for(auto& sprite: sprites){
+                            sprite-> onMouseUp(event.button.button,event.button.x, event.button.y, *this);
+                        }
+                        break;
 
 
                 } // switch
@@ -88,15 +132,18 @@ void GameEngine::render(){
     SDL_RenderClear(renderer);
 
     if (background && !SDL_RenderTexture(renderer, background, nullptr, nullptr)) {
-            std::cerr << "Could not draw background: " << SDL_GetError() << '\n';
+        std::cerr << "Could not draw background: " << SDL_GetError() << '\n';
     }
 
-    for(const auto& s :sprites){
+    for(const auto& s : sprites){
         s->draw(renderer);
     }
 
-    
-     SDL_RenderPresent(renderer);
+    if(overlayRenderer){
+        overlayRenderer(*this);
+    }
+
+    SDL_RenderPresent(renderer);
 }
 
 void GameEngine::stop(){
@@ -138,6 +185,12 @@ void GameEngine::applySpriteChanges(){
     
 }
 
+void GameEngine::updateSprites(){
+    for(auto& sprite : sprites){
+        sprite->update(*this);
+    }
+}
+
 SDL_Texture* GameEngine::loadTexture(const std::string& imagePath) {
     auto existing = textures.find(imagePath);
     if (existing != textures.end()) {
@@ -155,6 +208,60 @@ SDL_Texture* GameEngine::loadTexture(const std::string& imagePath) {
     return image;
 }
 
+void GameEngine::addUpdatable(updatablePtr item){
+    updatables.push_back(std::move(item));
+}
 
+void GameEngine::updateUpdatables(){
+    for(auto& u : updatables){
+        u->update(*this);
+    }
+}
+
+void GameEngine::checkCollisions(){
+    if(!collisionHandler){
+        return;
+    }
+    for(std::size_t i = 0; i < sprites.size(); i++){
+        for(std::size_t j = i + 1; j < sprites.size(); j++){
+            if(sprites[i]->overlaps(*sprites[j])){
+                collisionHandler(*sprites[i],*sprites[j]);
+            }
+        }
+    }
+}
+
+void GameEngine::setCollisionHandler(std::function<void(Sprite&, Sprite&)> handler){
+    collisionHandler = std::move(handler);
+}
+
+void GameEngine::setOverlayRenderer(std::function<void(GameEngine&)> newOverlayRenderer){
+    overlayRenderer = std::move(newOverlayRenderer);
+}
+
+void GameEngine::drawText(const std::string& text, float x, float y){
+    if(!font){
+        return;
+    }
+    SDL_Color white = {255, 255, 255, 255};
+    SDL_Surface* surface = TTF_RenderText_Blended(font, text.c_str(),0, white);
+    if(!surface){
+        std::cerr << "Couldnt create surface \n";
+        return;
+    }
+
+    SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
+    if(!texture){
+        std::cerr << "Couldnt create texture \n";
+        SDL_DestroySurface(surface);
+        return;
+    }
+
+    SDL_FRect rect = {x, y, static_cast<float>(surface->w), static_cast<float>(surface->h)};
+
+    SDL_RenderTexture(renderer, texture, nullptr, &rect);
+    SDL_DestroySurface(surface);
+    SDL_DestroyTexture(texture);
+}
 
 GameEngine engine{constants::gScreenWidth, constants::gScreenHeight};

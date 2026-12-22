@@ -14,6 +14,6 @@ Laser::Laser(const Player& player, SDL_Texture* image)
           image)
 {}
 
-void Laser::update(){
+void Laser::update(GameEngine& engine){
     setY(getY() - speed);
 }
