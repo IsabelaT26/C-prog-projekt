@@ -2,16 +2,11 @@
 #include "GameEngine.h"
 #include "Laser.h"
 #include "Constants.h"
+#include <memory>
 
 Player::Player(float x, float y, float width, float height, SDL_Texture* image)
     : Sprite(x, y, width, height, image)
 {}
-void Player::onKeyLeft(){
-    setX(getX() - speed);
-}
-void Player::onKeyRight(){
-    setX(getX() + speed);
-}
 
 
 void Player::shoot(GameEngine& engine) {
@@ -21,5 +16,36 @@ void Player::shoot(GameEngine& engine) {
 }
 
 void Player::update(GameEngine& engine){
+    if (movingLeft){
+        setX(getX() - speed);
+    }
+    if (movingRight){
+        setX(getX() + speed);
+    }
+
+}
+void Player::onKeyDown(SDL_Keycode key, GameEngine& engine){
+                    if (key == SDLK_LEFT){
+                        movingLeft = true;
+                    } 
+                    if (key == SDLK_RIGHT){
+                        movingRight = true;
+                    } 
+                    if (key == SDLK_SPACE){
+                        shoot(engine);
+                    }
+                    
+
+
+}
+
+void Player::onKeyUp(SDL_Keycode key, GameEngine& engine){
+    if (key == SDLK_LEFT){
+        movingLeft = false;
+    }
+    if (key == SDLK_RIGHT){
+        movingRight = false;
+    }
+
 
 }
