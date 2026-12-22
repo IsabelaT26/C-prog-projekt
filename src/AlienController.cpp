@@ -1,4 +1,5 @@
 #include "AlienController.h"
+#include "Alien.h"
 #include <memory>
 #include "GameEngine.h" // men vi kanske kommer ha global variabel för fönstrets width??
 #include <algorithm>
@@ -41,11 +42,12 @@ void AlienController::update(GameEngine& engine){
 }
 
 void AlienController::createAliens(GameEngine& engine){
+    SDL_Texture* alienPicture = engine.loadTexture("resources/images/laser.png"); //ändra bilden sedan
     for (int i = 0; i < 2; i++){
         for (int j = 0; j < 4; j++){
             int xPos = 0 + j * 15; //startX + j x * avstånd
             int yPos = 0 + i * 15;
-            std::unique_ptr<Alien> a1 = std::make_unique<Alien>(xPos, yPos, 10, 10, "imageForAlien.png"); // hitta bild för alien
+            std::unique_ptr<Alien> a1 = std::make_unique<Alien>(xPos, yPos, 10, 10, alienPicture); // hitta bild för alien
             Alien* a2 = a1.get();
             aliens.push_back(a2);
             engine.addSprite(std::move(a1));
@@ -76,5 +78,5 @@ bool AlienController::wouldHitEdge(float dx, GameEngine& engine) const{
 
 void AlienController::moveAll(float dx, float dy){
 
-    
+
 }

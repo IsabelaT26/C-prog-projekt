@@ -1,11 +1,8 @@
 #pragma once
 #include "GameEngine.h"
 #include "AlienController.h"
-<<<<<<< HEAD
-=======
 
 
->>>>>>> main
 class Game{
     private:
     GameEngine engine;

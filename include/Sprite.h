@@ -24,7 +24,6 @@ class Sprite: public Updatable{
     Sprite(float corX, float corY, float wid, float heig,SDL_Texture* imagePath);
     virtual void onKeyDown(SDL_Keycode key, GameEngine& engine);
     virtual ~Sprite() = default;
-    virtual void onKeyDown(SDL_Keycode key, GameEngine& engine);
     virtual void onKeyUp(SDL_Keycode key, GameEngine& engine);
     virtual void onMouseDown(Uint8 button, float x, float y, GameEngine& engine);
     virtual void onMouseUp(Uint8 button, float x, float y, GameEngine& engine);

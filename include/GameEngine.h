@@ -25,11 +25,6 @@ public:
 
     void addSprite(spritePointer sprite);
     void removeSprite(Sprite& sprite);
-<<<<<<< HEAD
-    const std::vector<std::unique_ptr<Sprite>>& getSprites() const; //att bara läsa Sprites bra idee eller ej??
-
-    
-=======
     void addUpdatable(updatablePtr item);
     void updateSprites();
 
@@ -37,7 +32,6 @@ public:
     void setOverlayRenderer(std::function<void(GameEngine&)> newOverlayRenderer);
     void drawText(const std::string& text, float x, float y);
 
->>>>>>> main
     SDL_Texture* loadTexture(const std::string& imagePath);
 private:
     SDL_Window* window;
