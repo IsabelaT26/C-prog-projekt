@@ -14,6 +14,8 @@ class Game{
     void createSprites();
     void handleCollision(Sprite& first, Sprite& second);
     void drawOverlay();
+    int getScore() const;
+    void increaseScore();
 
 
 };

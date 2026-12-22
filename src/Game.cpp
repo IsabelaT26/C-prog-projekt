@@ -26,7 +26,7 @@ void Game::handleCollision(Sprite& first, Sprite& second){
             alienController.removeAlien(second_Sprite);
             engine.removeSprite(*first_Sprite);
             engine.removeSprite(*second_Sprite);
-            score++;
+            increaseScore();
 
             //hantera
         }
@@ -37,7 +37,7 @@ void Game::handleCollision(Sprite& first, Sprite& second){
             alienController.removeAlien(first_Sprite_alt);
             engine.removeSprite(*first_Sprite_alt);
             engine.removeSprite(*second_Sprite_alt);
-            score++;
+            increaseScore();
 
             //hantera
         }
@@ -45,5 +45,14 @@ void Game::handleCollision(Sprite& first, Sprite& second){
 
     }
 
+    
+
 
 }
+int Game::getScore() const{
+        return score;
+
+    }
+void Game::increaseScore(){
+    score++;
+    }
