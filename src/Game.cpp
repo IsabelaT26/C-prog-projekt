@@ -6,23 +6,27 @@
 
 
 Game::Game()
-    : engine(900, 900), alienController(std::make_unique <AlienController>(4.0f, 2.0f)){
-        alienController->createAliens(engine);
+    : engine(900, 800), alienController(std::make_unique <AlienController>(4.0f, 2.0f)){
+        createSprites();
         remainingAliens = alienController->getAlienCount();
         engine.addUpdatable(std::move(alienController));
         score = 0;
-        
-        
     }
-/*
+
 void Game::createSprites(){
-auto p1 = std::make_unique<Player>(5, 10, 15, 15, "player.jpg"); // hitta någon bild på Player och lägg i constans
+SDL_Texture* playerPicture = engine.loadTexture("resources/images/laser.png");    
+auto p1 = std::make_unique<Player>(450, 750, 15, 15, playerPicture); //ändra bilden
 engine.addSprite(std::move(p1));
-alienController.createAliens(engine);
+alienController->createAliens(engine);
 
 
 }
 
+void Game::run(){
+    engine.run();
+
+}
+/*
 void Game::handleCollision(Sprite& first, Sprite& second){
     
         auto first_Sprite = dynamic_cast<Laser*>(&first);
