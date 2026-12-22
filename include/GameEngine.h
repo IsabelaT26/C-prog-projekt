@@ -18,6 +18,7 @@ public:
     ~GameEngine();
     void run();
     bool setBackgroundImage(const std::string& imagePath);
+    bool setFont(const std::string& fontPath, float fontSize);
     void stop();
     int getWidth() const;
     int getHeight() const;
@@ -28,13 +29,15 @@ public:
     void updateSprites();
 
     void setCollisionHandler(std::function<void(Sprite&, Sprite&)> handler);
+    void setOverlayRenderer(std::function<void(GameEngine&)> newOverlayRenderer);
+    void drawText(const std::string& text, float x, float y);
 
-    
     SDL_Texture* loadTexture(const std::string& imagePath);
 private:
     SDL_Window* window;
     SDL_Renderer* renderer;
     SDL_Texture* background = nullptr;
+    TTF_Font* font = nullptr;
     int width;
     int height;
     std::vector<spritePointer> pendingAdditions;
@@ -43,6 +46,7 @@ private:
     std::vector<updatablePtr> updatables;
     std::unordered_map<std::string, SDL_Texture*> textures;
     std::function<void(Sprite&, Sprite&)> collisionHandler;
+    std::function<void(GameEngine&)> overlayRenderer;
     bool running;
     void processEvents();
     void render();

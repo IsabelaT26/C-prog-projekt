@@ -40,8 +40,11 @@ GameEngine::GameEngine(int width, int height){
 }
 
 GameEngine::~GameEngine(){
+    TTF_CloseFont(font);
+
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
+
     TTF_Quit();
     SDL_Quit();
 }
@@ -72,6 +75,19 @@ bool GameEngine::setBackgroundImage(const std::string& imagePath){
 
     SDL_DestroyTexture(background);
     background = image;
+    return true;
+}
+
+bool GameEngine::setFont(const std::string& fontPath, float fontSize){
+    TTF_Font* newFont = TTF_OpenFont(fontPath.c_str(), fontSize);
+    if(!newFont){
+        std::cerr << "Could not load font " << fontPath
+                  << ": " << SDL_GetError() << '\n';
+        return false;
+    }
+
+    TTF_CloseFont(font);
+    font = newFont;
     return true;
 }
 
@@ -116,15 +132,18 @@ void GameEngine::render(){
     SDL_RenderClear(renderer);
 
     if (background && !SDL_RenderTexture(renderer, background, nullptr, nullptr)) {
-            std::cerr << "Could not draw background: " << SDL_GetError() << '\n';
+        std::cerr << "Could not draw background: " << SDL_GetError() << '\n';
     }
 
-    for(const auto& s :sprites){
+    for(const auto& s : sprites){
         s->draw(renderer);
     }
 
-    
-     SDL_RenderPresent(renderer);
+    if(overlayRenderer){
+        overlayRenderer(*this);
+    }
+
+    SDL_RenderPresent(renderer);
 }
 
 void GameEngine::stop(){
@@ -214,6 +233,35 @@ void GameEngine::checkCollisions(){
 
 void GameEngine::setCollisionHandler(std::function<void(Sprite&, Sprite&)> handler){
     collisionHandler = std::move(handler);
+}
+
+void GameEngine::setOverlayRenderer(std::function<void(GameEngine&)> newOverlayRenderer){
+    overlayRenderer = std::move(newOverlayRenderer);
+}
+
+void GameEngine::drawText(const std::string& text, float x, float y){
+    if(!font){
+        return;
+    }
+    SDL_Color white = {255, 255, 255, 255};
+    SDL_Surface* surface = TTF_RenderText_Blended(font, text.c_str(),0, white);
+    if(!surface){
+        std::cerr << "Couldnt create surface \n";
+        return;
+    }
+
+    SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
+    if(!texture){
+        std::cerr << "Couldnt create texture \n";
+        SDL_DestroySurface(surface);
+        return;
+    }
+
+    SDL_FRect rect = {x, y, static_cast<float>(surface->w), static_cast<float>(surface->h)};
+
+    SDL_RenderTexture(renderer, texture, nullptr, &rect);
+    SDL_DestroySurface(surface);
+    SDL_DestroyTexture(texture);
 }
 
 GameEngine engine{constants::gScreenWidth, constants::gScreenHeight};
