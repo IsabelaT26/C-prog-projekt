@@ -10,7 +10,7 @@
 
 
 Game::Game()
-    : engine(900, 800), alienController(std::make_unique <AlienController>(1.0f, 4.0f)){
+    : engine(900, 800), alienController(std::make_unique <AlienController>(2.0f, 6.0f)){
         alienControllerPtr = alienController.get();
 
         createSprites();
@@ -28,7 +28,10 @@ Game::Game()
 
         engine.setOverlayRenderer([this](GameEngine& engine){
             if (gameWon){
-                engine.drawText("You have won!", 350, 350);
+                engine.drawText("You won!", 350, 350);
+            }
+            if (gameLost){
+                engine.drawText("You lost", 350, 350);
             }
         });
     }
@@ -78,6 +81,23 @@ void Game::handleCollision(Sprite& first, Sprite& second){
             }
             return;
             
+        }
+        auto alien_colision = dynamic_cast<Alien*>(&first);
+        auto player_colision = dynamic_cast<Player*>(&second);
+
+        if (alien_colision != nullptr && player_colision != nullptr){
+            gameLost = true;
+            engine.removeSprite(*player_colision);
+
+        }
+
+        auto player_colision_alt = dynamic_cast<Player*>(&first);
+        auto alien_colision_alt = dynamic_cast<Alien*>(&second);
+
+        if (alien_colision_alt != nullptr && player_colision_alt != nullptr){
+            gameLost = true;
+            engine.removeSprite(*player_colision_alt);
+
         }
         
 

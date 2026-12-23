@@ -12,6 +12,7 @@ class Game{
     int remainingAliens;
     AlienController* alienControllerPtr = nullptr;
     bool gameWon = false;
+    bool gameLost = false;
 
     public:
     Game();
