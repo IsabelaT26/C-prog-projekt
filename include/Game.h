@@ -10,6 +10,8 @@ class Game{
     std::unique_ptr<AlienController> alienController;
     int score;
     int remainingAliens;
+    AlienController* alienControllerPtr = nullptr;
+    bool gameWon = false;
 
     public:
     Game();

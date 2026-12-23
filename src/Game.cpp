@@ -3,14 +3,31 @@
 #include <utility>
 #include "Player.h" //eftersom vi skapar objekt
 #include "Laser.h"
+#include "Alien.h" //la till det
+#include "AlienController.h" //la ill 
+#include <iostream>
 
 
 Game::Game()
     : engine(900, 800), alienController(std::make_unique <AlienController>(1.0f, 4.0f)){
+        alienControllerPtr = alienController.get();
+
         createSprites();
         remainingAliens = alienController->getAlienCount();
         engine.addUpdatable(std::move(alienController));
         score = 0;
+        engine.setCollisionHandler([this](Sprite& first, Sprite& second){
+            handleCollision(first, second);
+        });
+        if(!engine.setFont("resources/font/Geneva.ttf", 30)){
+            std::cout << "Kunde inte ladda font";
+        }
+
+        engine.setOverlayRenderer([this](GameEngine& engine){
+            if (gameWon){
+                engine.drawText("You have won!", 350, 350);
+            }
+        });
     }
 
 void Game::createSprites(){
@@ -26,17 +43,21 @@ void Game::run(){
     engine.run();
 
 }
-/*
+
 void Game::handleCollision(Sprite& first, Sprite& second){
     
         auto first_Sprite = dynamic_cast<Laser*>(&first);
         auto second_Sprite = dynamic_cast<Alien*>(&second);
 
         if (first_Sprite != nullptr && second_Sprite != nullptr){
-            alienController.removeAlien(*second_Sprite);
+            alienControllerPtr->removeAlien(*second_Sprite);
             engine.removeSprite(*first_Sprite);
             engine.removeSprite(*second_Sprite);
             increaseScore();
+            remainingAliens = alienControllerPtr->getAlienCount();
+            if(remainingAliens == 0){
+                gameWon = true;
+            }
 
             return;
         }
@@ -44,10 +65,14 @@ void Game::handleCollision(Sprite& first, Sprite& second){
         auto second_Sprite_alt = dynamic_cast<Laser*>(&second);
 
         if(first_Sprite_alt != nullptr && second_Sprite_alt != nullptr){
-            alienController.removeAlien(*first_Sprite_alt);
+            alienControllerPtr->removeAlien(*first_Sprite_alt);
             engine.removeSprite(*first_Sprite_alt);
             engine.removeSprite(*second_Sprite_alt);
             increaseScore();
+            remainingAliens = alienControllerPtr->getAlienCount();
+            if(remainingAliens == 0){
+                gameWon = true;
+            }
             return;
             
         }
@@ -58,7 +83,8 @@ void Game::handleCollision(Sprite& first, Sprite& second){
     
 
 
-}
+
+
 int Game::getScore() const{
         return score;
 
@@ -66,4 +92,3 @@ int Game::getScore() const{
 void Game::increaseScore(){
     score++;
     }
-*/
