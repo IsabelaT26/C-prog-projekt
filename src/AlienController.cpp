@@ -20,12 +20,12 @@ void AlienController::update(GameEngine& engine){
 
 
 void AlienController::createAliens(GameEngine& engine){
-    SDL_Texture* alienPicture = engine.loadTexture("resources/images/laser.png"); //ändra bilden sedan
-    for (int i = 0; i < 2; i++){
-        for (int j = 0; j < 4; j++){
-            int xPos = 0 + j * 15; //startX + j x * avstånd
-            int yPos = 0 + i * 15;
-            std::unique_ptr<Alien> a1 = std::make_unique<Alien>(xPos, yPos, 10, 10, alienPicture); // hitta bild för alien
+    SDL_Texture* alienPicture = engine.loadTexture("resources/images/alien.jpeg"); 
+    for (int i = 0; i < 4; i++){
+        for (int j = 0; j < 8; j++){
+            int xPos = 0 + j * 105; //startX + j x * avstånd
+            int yPos = 0 + i * 85;
+            std::unique_ptr<Alien> a1 = std::make_unique<Alien>(xPos, yPos, 80, 70, alienPicture); 
             addAlien(*a1);
             engine.addSprite(std::move(a1));
         }

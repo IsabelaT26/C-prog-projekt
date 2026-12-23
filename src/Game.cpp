@@ -6,7 +6,7 @@
 
 
 Game::Game()
-    : engine(900, 800), alienController(std::make_unique <AlienController>(4.0f, 2.0f)){
+    : engine(900, 800), alienController(std::make_unique <AlienController>(1.0f, 4.0f)){
         createSprites();
         remainingAliens = alienController->getAlienCount();
         engine.addUpdatable(std::move(alienController));
@@ -14,8 +14,8 @@ Game::Game()
     }
 
 void Game::createSprites(){
-SDL_Texture* playerPicture = engine.loadTexture("resources/images/laser.png");    
-auto p1 = std::make_unique<Player>(450, 750, 15, 15, playerPicture); //ändra bilden
+SDL_Texture* playerPicture = engine.loadTexture("resources/images/player.jpeg");    
+auto p1 = std::make_unique<Player>(450, 730, 65, 65, playerPicture);
 engine.addSprite(std::move(p1));
 alienController->createAliens(engine);
 
