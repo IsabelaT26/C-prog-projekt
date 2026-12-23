@@ -14,6 +14,9 @@ namespace constants
 	const std::string background_str{gResPath + "images/backgroundImage.jpeg"};
 	const std::string laser_img_str{gResPath + "/images/laser.png"};
     const std::string sample_str { gResPath + "sounds/sample.wav"};
+	const std::string alien_str {gResPath + "images/alien.jpeg" };
+	const std::string laser_str {gResPath + "images/laserr.jpeg"};
+	const std::string player_str {gResPath + "images/player.jpeg"};
 }
 
 #endif

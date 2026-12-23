@@ -1,0 +1,9 @@
+## Credits
+
+** Game Graphics:** Created with assistance from OpenAI ChatGPT.
+
+**AI-assisted assets:**
+- Alien character designs
+- Player spaceship
+- Laser projectiles
+- Explosion effects

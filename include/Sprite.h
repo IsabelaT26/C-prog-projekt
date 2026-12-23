@@ -32,6 +32,8 @@ class Sprite: public Updatable{
     float getWidth() const;
     float getHeight() const;
     bool overlaps(const Sprite& other)const;
+    Sprite(const Sprite& other) = delete;
+    Sprite& operator=(const Sprite& other) = delete;
     
     
 };

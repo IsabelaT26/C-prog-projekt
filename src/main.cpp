@@ -1,10 +1,11 @@
 #include "GameEngine.h"
-
+#include "Game.h"
 #include <cassert>
 #include <memory>
 #include <iostream>
 
 
 int main() {
-    engine.run();
+    Game game;
+    game.run();
 }
