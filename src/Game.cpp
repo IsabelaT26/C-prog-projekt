@@ -6,6 +6,7 @@
 #include "Alien.h" //la till det
 #include "AlienController.h" //la ill 
 #include <iostream>
+#include "Constants.h"
 
 
 Game::Game()
@@ -21,6 +22,8 @@ Game::Game()
         });
         if(!engine.setFont("resources/font/Geneva.ttf", 30)){
             std::cout << "Kunde inte ladda font";
+        }else{
+            std::cout << "Kunde ladda font";
         }
 
         engine.setOverlayRenderer([this](GameEngine& engine){
@@ -31,7 +34,7 @@ Game::Game()
     }
 
 void Game::createSprites(){
-SDL_Texture* playerPicture = engine.loadTexture("resources/images/player.jpeg");    
+SDL_Texture* playerPicture = engine.loadTexture(constants::player_str);    
 auto p1 = std::make_unique<Player>(450, 730, 65, 65, playerPicture);
 engine.addSprite(std::move(p1));
 alienController->createAliens(engine);

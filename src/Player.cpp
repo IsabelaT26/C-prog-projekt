@@ -10,7 +10,7 @@ Player::Player(float x, float y, float width, float height, SDL_Texture* image)
 
 
 void Player::shoot(GameEngine& engine) {
-    if (SDL_Texture* image = engine.loadTexture("resources/images/laserr.jpeg")) {
+    if (SDL_Texture* image = engine.loadTexture(constants::laser_str)) {
         engine.addSprite(std::make_unique<Laser>(*this, image));
     }
 }
