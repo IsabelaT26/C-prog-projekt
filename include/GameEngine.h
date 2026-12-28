@@ -53,6 +53,5 @@ private:
     void applySpriteChanges();
     void updateUpdatables();
     void checkCollisions();
+    bool isPendingRemoval(Sprite* spritePtr) const;
 };
-
-extern GameEngine engine;

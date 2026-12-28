@@ -3,6 +3,7 @@
 #include "Constants.h"
 #include <iostream>
 #include <cstddef>
+#include <algorithm>
 
 GameEngine::GameEngine(int width, int height){
     this->width = width;
@@ -223,14 +224,31 @@ void GameEngine::checkCollisions(){
     if(!collisionHandler){
         return;
     }
+
     for(std::size_t i = 0; i < sprites.size(); i++){
         for(std::size_t j = i + 1; j < sprites.size(); j++){
+
+            if(isPendingRemoval(sprites[i].get())){
+                break;
+            }
+
+            if(isPendingRemoval(sprites[j].get())){
+                continue;
+            }
+
             if(sprites[i]->overlaps(*sprites[j])){
-                collisionHandler(*sprites[i],*sprites[j]);
+                collisionHandler(*sprites[i], *sprites[j]);
             }
         }
     }
 }
+
+bool GameEngine::isPendingRemoval(Sprite* spritePtr) const {
+    return std::find(pendingRemovals.begin(),
+                     pendingRemovals.end(),
+                     spritePtr) != pendingRemovals.end();
+}
+
 
 void GameEngine::setCollisionHandler(std::function<void(Sprite&, Sprite&)> handler){
     collisionHandler = std::move(handler);
@@ -264,5 +282,3 @@ void GameEngine::drawText(const std::string& text, float x, float y){
     SDL_DestroySurface(surface);
     SDL_DestroyTexture(texture);
 }
-
-GameEngine engine{constants::gScreenWidth, constants::gScreenHeight};
