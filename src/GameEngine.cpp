@@ -252,6 +252,7 @@ void GameEngine::checkCollisions(){
 
             if(sprites[i]->overlaps(*sprites[j])){
                 collisionHandler(*sprites[i], *sprites[j]);
+
             }
         }
     }

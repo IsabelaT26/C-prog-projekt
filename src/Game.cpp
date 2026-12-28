@@ -7,6 +7,7 @@
 #include "AlienController.h" //la ill 
 #include <iostream>
 #include "Constants.h"
+#include <stdexcept>
 
 
 Game::Game() : engine(900, 800){
@@ -38,12 +39,17 @@ Game::Game() : engine(900, 800){
 }
 
 void Game::createSprites(){
-SDL_Texture* playerPicture = engine.loadTexture(constants::player_str);    
-auto p1 = std::make_unique<Player>(450, 730, 65, 65, playerPicture);
-engine.addSprite(std::move(p1));
-alienControllerPtr->createAliens(engine);
+    SDL_Texture* playerPicture = engine.loadTexture(constants::player_str);
 
+    if(playerPicture == nullptr){
+        throw std::runtime_error("Could not load player texture");
+    }
 
+    auto p1 = std::make_unique<Player>(450, 730, 65, 65, playerPicture);
+
+    engine.addSprite(std::move(p1));
+
+    alienControllerPtr->createAliens(engine);
 }
 
 void Game::run(){

@@ -16,7 +16,7 @@ class Game{
     int score;
     int remainingAliens;
     AlienController* alienControllerPtr = nullptr;
-    GameState state;
+    GameState state = GameState::Running;
     void setState(GameState newState);
 
     public:
