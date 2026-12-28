@@ -57,9 +57,11 @@ void GameEngine::run(){
            processEvents();
         
             if(running){
-                updateUpdatables();
-                updateSprites();
-                checkCollisions();
+                if(!paused){
+                    updateUpdatables();
+                    updateSprites();
+                    checkCollisions();
+                }
                 applySpriteChanges();
                 render();
                 SDL_Delay(16);
@@ -96,6 +98,10 @@ bool GameEngine::setFont(const std::string& fontPath, float fontSize){
 void GameEngine::processEvents(){
      SDL_Event event;
             while (SDL_PollEvent(&event)){
+                if(paused && event.type != SDL_EVENT_QUIT){
+                    continue;
+                }
+
                 switch (event.type){
                     case SDL_EVENT_QUIT:
                         stop();
@@ -107,12 +113,12 @@ void GameEngine::processEvents(){
                         for(auto& sprite: sprites){
                             sprite->onKeyDown(event.key.key, *this);
                         }
-                    break;
+                        break;
                     case SDL_EVENT_KEY_UP:
                         for(auto& sprite: sprites){
                             sprite-> onKeyUp(event.key.key, *this);
                         }
-                    break;   
+                        break;   
                     case SDL_EVENT_MOUSE_BUTTON_DOWN:
                         for(auto& sprite: sprites){
                             sprite-> onMouseDown(event.button.button,event.button.x, event.button.y, *this);
@@ -150,6 +156,14 @@ void GameEngine::render(){
 
 void GameEngine::stop(){
     running = false; 
+}
+
+void GameEngine::pause(){
+    paused = true;
+}
+
+void GameEngine::resume(){
+    paused = false;
 }
 
 int GameEngine::getWidth() const{

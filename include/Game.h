@@ -3,6 +3,12 @@
 #include "AlienController.h"
 #include <memory>
 
+enum class GameState{
+    Running,
+    Won,
+    Lost
+};
+
 
 class Game{
     private:
@@ -11,8 +17,8 @@ class Game{
     int score;
     int remainingAliens;
     AlienController* alienControllerPtr = nullptr;
-    bool gameWon = false;
-    bool gameLost = false;
+    GameState state;
+    void setState(GameState newState);
 
     public:
     Game();
