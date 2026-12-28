@@ -4,6 +4,7 @@
 #include "GameEngine.h" // men vi kanske kommer ha global variabel för fönstrets width??
 #include <algorithm>
 #include "Constants.h"
+#include <stdexcept>
 
 AlienController::AlienController(float speed, float dropDistance)
     :speed(speed), dropDistance(dropDistance){}
@@ -22,6 +23,11 @@ void AlienController::update(GameEngine& engine){
 
 void AlienController::createAliens(GameEngine& engine){
     SDL_Texture* alienPicture = engine.loadTexture(constants::alien_str); 
+
+    if(alienPicture == nullptr){
+        throw std::runtime_error("Could not load player texture");
+    }
+
     for (int i = 0; i < 4; i++){
         for (int j = 0; j < 8; j++){
             int xPos = 0 + j * 105; //startX + j x * avstånd

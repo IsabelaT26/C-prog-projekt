@@ -20,6 +20,8 @@ public:
     bool setBackgroundImage(const std::string& imagePath);
     bool setFont(const std::string& fontPath, float fontSize);
     void stop();
+    void pause();
+    void resume();
     int getWidth() const;
     int getHeight() const;
 
@@ -48,11 +50,11 @@ private:
     std::function<void(Sprite&, Sprite&)> collisionHandler;
     std::function<void(GameEngine&)> overlayRenderer;
     bool running;
+    bool paused = false;
     void processEvents();
     void render();
     void applySpriteChanges();
     void updateUpdatables();
     void checkCollisions();
+    bool isPendingRemoval(Sprite* spritePtr) const;
 };
-
-extern GameEngine engine;

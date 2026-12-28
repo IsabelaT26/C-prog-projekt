@@ -3,6 +3,7 @@
 #include "Constants.h"
 #include <iostream>
 #include <cstddef>
+#include <algorithm>
 
 GameEngine::GameEngine(int width, int height){
     this->width = width;
@@ -56,9 +57,11 @@ void GameEngine::run(){
            processEvents();
         
             if(running){
-                updateUpdatables();
-                updateSprites();
-                checkCollisions();
+                if(!paused){
+                    updateUpdatables();
+                    updateSprites();
+                    checkCollisions();
+                }
                 applySpriteChanges();
                 render();
                 SDL_Delay(16);
@@ -95,6 +98,10 @@ bool GameEngine::setFont(const std::string& fontPath, float fontSize){
 void GameEngine::processEvents(){
      SDL_Event event;
             while (SDL_PollEvent(&event)){
+                if(paused && event.type != SDL_EVENT_QUIT){
+                    continue;
+                }
+
                 switch (event.type){
                     case SDL_EVENT_QUIT:
                         stop();
@@ -106,12 +113,12 @@ void GameEngine::processEvents(){
                         for(auto& sprite: sprites){
                             sprite->onKeyDown(event.key.key, *this);
                         }
-                    break;
+                        break;
                     case SDL_EVENT_KEY_UP:
                         for(auto& sprite: sprites){
                             sprite-> onKeyUp(event.key.key, *this);
                         }
-                    break;   
+                        break;   
                     case SDL_EVENT_MOUSE_BUTTON_DOWN:
                         for(auto& sprite: sprites){
                             sprite-> onMouseDown(event.button.button,event.button.x, event.button.y, *this);
@@ -149,6 +156,14 @@ void GameEngine::render(){
 
 void GameEngine::stop(){
     running = false; 
+}
+
+void GameEngine::pause(){
+    paused = true;
+}
+
+void GameEngine::resume(){
+    paused = false;
 }
 
 int GameEngine::getWidth() const{
@@ -223,14 +238,32 @@ void GameEngine::checkCollisions(){
     if(!collisionHandler){
         return;
     }
+
     for(std::size_t i = 0; i < sprites.size(); i++){
         for(std::size_t j = i + 1; j < sprites.size(); j++){
+
+            if(isPendingRemoval(sprites[i].get())){
+                break;
+            }
+
+            if(isPendingRemoval(sprites[j].get())){
+                continue;
+            }
+
             if(sprites[i]->overlaps(*sprites[j])){
-                collisionHandler(*sprites[i],*sprites[j]);
+                collisionHandler(*sprites[i], *sprites[j]);
+
             }
         }
     }
 }
+
+bool GameEngine::isPendingRemoval(Sprite* spritePtr) const {
+    return std::find(pendingRemovals.begin(),
+                     pendingRemovals.end(),
+                     spritePtr) != pendingRemovals.end();
+}
+
 
 void GameEngine::setCollisionHandler(std::function<void(Sprite&, Sprite&)> handler){
     collisionHandler = std::move(handler);
@@ -264,5 +297,3 @@ void GameEngine::drawText(const std::string& text, float x, float y){
     SDL_DestroySurface(surface);
     SDL_DestroyTexture(texture);
 }
-
-GameEngine engine{constants::gScreenWidth, constants::gScreenHeight};

@@ -3,16 +3,21 @@
 #include "AlienController.h"
 #include <memory>
 
+enum class GameState{
+    Running,
+    Won,
+    Lost
+};
+
 
 class Game{
     private:
     GameEngine engine;
-    std::unique_ptr<AlienController> alienController;
     int score;
     int remainingAliens;
     AlienController* alienControllerPtr = nullptr;
-    bool gameWon = false;
-    bool gameLost = false;
+    GameState state = GameState::Running;
+    void setState(GameState newState);
 
     public:
     Game();
