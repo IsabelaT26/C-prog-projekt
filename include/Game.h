@@ -13,7 +13,6 @@ enum class GameState{
 class Game{
     private:
     GameEngine engine;
-    std::unique_ptr<AlienController> alienController;
     int score;
     int remainingAliens;
     AlienController* alienControllerPtr = nullptr;
