@@ -13,12 +13,14 @@ public:
     void removeAlien(Alien& alien);
     void update(GameEngine& engine) override;
     void createAliens(GameEngine& engine);
+    int getAlienCount() const;
 
 private:
     std::vector<Alien*> aliens;
     float speed;
     int direction = 1; 
     float dropDistance;//determines how far the aliens descends when reaching a boundary.
+    int countingAliens;
 
     bool wouldHitEdge(float dx, GameEngine& engine) const;
     void moveAll(float dx, float dy);

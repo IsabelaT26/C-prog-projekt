@@ -61,6 +61,7 @@ void GameEngine::run(){
                 checkCollisions();
                 applySpriteChanges();
                 render();
+                SDL_Delay(16);
             }
         } // while running
 }
