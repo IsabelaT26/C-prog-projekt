@@ -50,7 +50,6 @@ void AlienController::removeAlien(Alien& alien){
 
 void AlienController::addAlien(Alien& alien){
     aliens.push_back(&alien);
-    countingAliens++;
 }
 
 bool AlienController::wouldHitEdge(float dx, GameEngine& engine) const{
@@ -73,7 +72,7 @@ void AlienController::moveAll(float dx, float dy){
 }
 
 int AlienController::getAlienCount() const{
-    return countingAliens;
+    return aliens.size();
 }
 
 bool AlienController::hasReachedBottom(const GameEngine& engine) const{

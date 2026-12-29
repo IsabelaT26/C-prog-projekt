@@ -22,7 +22,6 @@ private:
     float speed;
     int direction = 1; 
     float dropDistance;//determines how far the aliens descends when reaching a boundary.
-    int countingAliens;
 
     bool wouldHitEdge(float dx, GameEngine& engine) const;
     void moveAll(float dx, float dy);
