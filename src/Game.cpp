@@ -17,6 +17,9 @@ Game::Game() : engine(900, 800){
     
     createSprites();
     remainingAliens = alienController->getAlienCount();
+
+    alienController->setBottomReachedHandler([this](){ setState(GameState::Lost);});
+    
     engine.addUpdatable(std::move(alienController));
     score = 0;
     engine.setCollisionHandler([this](Sprite& first, Sprite& second){

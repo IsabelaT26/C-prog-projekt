@@ -1,7 +1,7 @@
 #include "AlienController.h"
 #include "Alien.h"
 #include <memory>
-#include "GameEngine.h" // men vi kanske kommer ha global variabel för fönstrets width??
+#include "GameEngine.h" 
 #include <algorithm>
 #include "Constants.h"
 #include <stdexcept>
@@ -17,6 +17,9 @@ void AlienController::update(GameEngine& engine){
         moveAll(0, dropDistance);
     }else{
         moveAll(move, 0);
+    }
+    if(hasReachedBottom(engine) && bottomReachedHandler){
+        bottomReachedHandler();
     }
 }}
 
@@ -71,4 +74,19 @@ void AlienController::moveAll(float dx, float dy){
 
 int AlienController::getAlienCount() const{
     return countingAliens;
+}
+
+bool AlienController::hasReachedBottom(const GameEngine& engine) const{
+    for(auto& a : aliens){
+        if(a->getY() + a->getHeight() >= engine.getHeight()){
+            return true;
+        }
+    }
+    return false;
+}
+
+void AlienController::setBottomReachedHandler(
+    std::function<void()> handler){
+
+    bottomReachedHandler = handler;
 }

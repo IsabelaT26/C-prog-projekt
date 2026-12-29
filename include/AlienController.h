@@ -2,6 +2,7 @@
 
 #include <vector>
 #include "Updatable.h"
+#include <functional>
 class Alien;
 class GameEngine;
 
@@ -14,6 +15,7 @@ public:
     void update(GameEngine& engine) override;
     void createAliens(GameEngine& engine);
     int getAlienCount() const;
+    void setBottomReachedHandler(std::function<void()> handler);
 
 private:
     std::vector<Alien*> aliens;
@@ -24,4 +26,6 @@ private:
 
     bool wouldHitEdge(float dx, GameEngine& engine) const;
     void moveAll(float dx, float dy);
+    bool hasReachedBottom(const GameEngine& engine) const;
+    std::function<void()> bottomReachedHandler;
 };
