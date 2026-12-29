@@ -2,7 +2,7 @@
 #include "Player.h" 
 #include <SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
-#include<Constants.h>
+#include "GameEngine.h"
 
 //koordinater och wid och heig ska komma från Player
 Laser::Laser(const Player& player, SDL_Texture* image)
@@ -16,4 +16,8 @@ Laser::Laser(const Player& player, SDL_Texture* image)
 
 void Laser::update(GameEngine& engine){
     setY(getY() - speed);
+
+    if(getY() + getHeight() <= 0){
+        engine.removeSprite(*this);
+    }
 }

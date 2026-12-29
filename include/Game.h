@@ -14,7 +14,6 @@ class Game{
     private:
     GameEngine engine;
     int score;
-    int remainingAliens;
     AlienController* alienControllerPtr = nullptr;
     GameState state = GameState::Running;
     void setState(GameState newState);
@@ -24,7 +23,6 @@ class Game{
     void run();
     void createSprites();
     void handleCollision(Sprite& first, Sprite& second);
-    void drawOverlay();
     int getScore() const;
     void increaseScore();
 

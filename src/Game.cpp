@@ -16,7 +16,9 @@ Game::Game() : engine(900, 800){
     alienControllerPtr = alienController.get();
     
     createSprites();
-    remainingAliens = alienController->getAlienCount();
+
+    alienController->setBottomReachedHandler([this](){ setState(GameState::Lost);});
+    
     engine.addUpdatable(std::move(alienController));
     score = 0;
     engine.setCollisionHandler([this](Sprite& first, Sprite& second){
@@ -29,6 +31,7 @@ Game::Game() : engine(900, 800){
     }
 
     engine.setOverlayRenderer([this](GameEngine& engine){
+        engine.drawText("Score: " + std::to_string(score),10,10);
         if (state == GameState::Won){
             engine.drawText("You won!", 350, 350);
         }
@@ -71,10 +74,8 @@ void Game::handleCollision(Sprite& first, Sprite& second){
         engine.removeSprite(*first_Sprite);
         engine.removeSprite(*second_Sprite);
         increaseScore();
-        remainingAliens = alienControllerPtr->getAlienCount();
-        if(remainingAliens == 0){
-            state = GameState::Won;
-            engine.pause();
+        if(alienControllerPtr->getAlienCount() == 0){
+            setState(GameState::Won);
         }
 
         return;
@@ -87,10 +88,8 @@ void Game::handleCollision(Sprite& first, Sprite& second){
         engine.removeSprite(*first_Sprite_alt);
         engine.removeSprite(*second_Sprite_alt);
         increaseScore();
-        remainingAliens = alienControllerPtr->getAlienCount();
-        if(remainingAliens == 0){
-            state =GameState::Won;
-            engine.pause();
+        if(alienControllerPtr->getAlienCount() == 0){
+            setState(GameState::Won);
         }
         return;
         
@@ -99,8 +98,7 @@ void Game::handleCollision(Sprite& first, Sprite& second){
     auto player_colision = dynamic_cast<Player*>(&second);
 
     if (alien_colision != nullptr && player_colision != nullptr){
-        state = GameState::Lost;
-        engine.pause();
+        setState(GameState::Lost);
         engine.removeSprite(*player_colision);
 
     }
@@ -109,8 +107,7 @@ void Game::handleCollision(Sprite& first, Sprite& second){
     auto alien_colision_alt = dynamic_cast<Alien*>(&second);
 
     if (alien_colision_alt != nullptr && player_colision_alt != nullptr){
-        state = GameState::Lost;
-        engine.pause();
+        setState(GameState::Lost);
         engine.removeSprite(*player_colision_alt);
 
     }
