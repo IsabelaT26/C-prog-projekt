@@ -25,6 +25,13 @@ jobs:
             LIBRARY_PATHS="" \
             LINKER_FLAGS="$(pkg-config --libs sdl3 sdl3-image sdl3-ttf)"
 
+      - name: Runtime smoke test
+        timeout-minutes: 1
+        env:
+          SDL_VIDEO_DRIVER: dummy
+          SDL_RENDER_DRIVER: software
+        run: ./build/debug/play --smoke-test
+
   linux:
     runs-on: ubuntu-26.04
 
@@ -44,7 +51,7 @@ jobs:
             LIBRARY_PATHS="" \
             LINKER_FLAGS="$(pkg-config --libs sdl3 sdl3-image sdl3-ttf)"
 
-        - name: Runtime smoke test
+      - name: Runtime smoke test
         timeout-minutes: 1
         env:
           SDL_VIDEO_DRIVER: dummy
@@ -77,6 +84,7 @@ jobs:
             INCLUDE_PATHS="-Iinclude $(pkg-config --cflags sdl3 sdl3-image sdl3-ttf)" \
             LIBRARY_PATHS="" \
             LINKER_FLAGS="$(pkg-config --libs sdl3 sdl3-image sdl3-ttf)"
+
       - name: Runtime smoke test
         timeout-minutes: 1
         shell: msys2 {0}
