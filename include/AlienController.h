@@ -3,8 +3,14 @@
 #include <vector>
 #include "Updatable.h"
 #include <functional>
+
+
 class Alien;
 class GameEngine;
+
+// Spelklass
+// Samordnar utomjordingarnas rörelser som en grupp
+// och kontrollerar om de når spelplanens kanter.
 
 
 class AlienController : public Updatable {

@@ -10,6 +10,10 @@
 #include "Updatable.h"
 #include <functional>
 
+// Spelmotor (API)
+// Hanterar spelloopen, händelser, rendering, uppdatering av objekt,
+// resurser och kollisionsdetektering.
+
 typedef std::unique_ptr<Sprite> spritePointer;
 typedef std::unique_ptr<Updatable> updatablePtr;
 class GameEngine{

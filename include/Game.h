@@ -9,6 +9,10 @@ enum class GameState{
     Lost
 };
 
+// Spelklass
+// Hanterar spelets regler, skapande av spelobjekt,
+// kollisionsreaktioner, poäng och speltillstånd.
+
 
 class Game{
     private:
