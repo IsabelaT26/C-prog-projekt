@@ -2,6 +2,10 @@
 
 #include "Sprite.h"
 
+// Spelklass
+// Representerar spelarens rymdskepp och hanterar
+// spelarens rörelser och avfyrning av laserskott.
+
 class GameEngine;
 
 class Player : public Sprite{

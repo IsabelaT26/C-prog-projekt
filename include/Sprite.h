@@ -3,6 +3,10 @@
 #include <SDL3/SDL.h>
 #include "Updatable.h"
 
+// Spelmotor (API)
+// Gemensam basklass för spelets visuella objekt.
+// Hanterar position, storlek, rendering och kollisionskontroll.
+
 class GameEngine;
 
 class Sprite: public Updatable{

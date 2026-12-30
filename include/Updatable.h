@@ -1,10 +1,10 @@
 #pragma once
 
 
-//A general interface for objects that 
-//need to be updated during the game loop, 
-//regardless of whether they have a visual representation.
-//This class is part of the API
+// Spelmotor (API)
+// Abstrakt basklass för objekt som behöver uppdateras i spelloopen
+// utan att nödvändigtvis ha en visuell representation.
+
 
 class GameEngine;
 

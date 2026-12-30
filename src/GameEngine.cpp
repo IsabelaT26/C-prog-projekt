@@ -4,6 +4,8 @@
 #include <iostream>
 #include <cstddef>
 #include <algorithm>
+#include <cstdlib>
+#include <utility>
 
 GameEngine::GameEngine(int width, int height){
     this->width = width;
@@ -50,9 +52,10 @@ GameEngine::~GameEngine(){
     SDL_Quit();
 }
 
-void GameEngine::run(){
+void GameEngine::run(int maxFrames){
     running = true;
     applySpriteChanges();
+    int frames = 0;
         while (running){
            processEvents();
         
@@ -64,6 +67,9 @@ void GameEngine::run(){
                 }
                 applySpriteChanges();
                 render();
+                if (maxFrames > 0 && ++frames >= maxFrames){
+    stop();
+}
                 SDL_Delay(16);
             }
         } // while running

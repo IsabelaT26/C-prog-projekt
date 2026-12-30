@@ -1,6 +1,11 @@
 #pragma once
 
 #include "Sprite.h"
+
+// Spelklass
+// Representerar en enskild utomjording i spelet.
+
+
 class Alien: public Sprite{
     private:
 

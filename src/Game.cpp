@@ -55,9 +55,8 @@ void Game::createSprites(){
     alienControllerPtr->createAliens(engine);
 }
 
-void Game::run(){
-    engine.run();
-
+void Game::run(int maxFrames){
+    engine.run(maxFrames);
 }
 
 void Game::handleCollision(Sprite& first, Sprite& second){

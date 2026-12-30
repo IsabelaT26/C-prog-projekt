@@ -9,6 +9,10 @@ enum class GameState{
     Lost
 };
 
+// Spelklass
+// Hanterar spelets regler, skapande av spelobjekt,
+// kollisionsreaktioner, poäng och speltillstånd.
+
 
 class Game{
     private:
@@ -20,7 +24,7 @@ class Game{
 
     public:
     Game();
-    void run();
+    void run(int maxFrames = 0);
     void createSprites();
     void handleCollision(Sprite& first, Sprite& second);
     int getScore() const;
