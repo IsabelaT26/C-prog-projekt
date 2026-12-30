@@ -16,7 +16,7 @@ class GameEngine{
 public:
     GameEngine(int width, int height);
     ~GameEngine();
-    void run();
+    void run(int maxFrames = 0);
     bool setBackgroundImage(const std::string& imagePath);
     bool setFont(const std::string& fontPath, float fontSize);
     void stop();

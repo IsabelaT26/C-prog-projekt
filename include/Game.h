@@ -20,7 +20,7 @@ class Game{
 
     public:
     Game();
-    void run();
+    void run(int maxFrames = 0);
     void createSprites();
     void handleCollision(Sprite& first, Sprite& second);
     int getScore() const;
